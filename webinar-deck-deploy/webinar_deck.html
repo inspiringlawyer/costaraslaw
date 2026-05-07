@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaving a Lasting Legacy — Private Trust & Wealth Protection</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --navy: #0B1D3A;
+            --navy-dark: #061225;
+            --gold: #C9A84C;
+            --gold-light: #E8D48B;
+            --white: #FFFFFF;
+            --off-white: #F5F3EE;
+            --gray: #94A3B8;
+            --text-body: #CBD5E1;
+            --red: #ef4444;
+            --red-light: #f87171
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--navy-dark);
+            color: var(--white);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw
+        }
+
+        .deck {
+            position: relative;
+            width: 100vw;
+            height: 100vh
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 80px;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--navy-dark);
+            z-index: 0
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+            animation: fadeSlideIn .5s ease forwards
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(20px) }
+            to { opacity: 1; transform: translateY(0) }
+        }
+
+        .slide-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0
+        }
+
+        .slide-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .slide-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1100px;
+            text-align: center
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: var(--white)
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 3.5vw, 48px);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 2.5vw, 36px);
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 12px
+        }
+
+        p {
+            font-size: clamp(16px, 1.5vw, 22px);
+            line-height: 1.6;
+            color: var(--text-body);
+            max-width: 800px;
+            margin: 0 auto
+        }
+
+        .gold {
+            color: var(--gold)
+        }
+
+        .accent-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 20px auto;
+            border-radius: 2px
+        }
+
+        .logo-bar {
+            position: fixed;
+            top: 24px;
+            left: 40px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .logo-bar img {
+            height: 40px
+        }
+
+        .logo-bar .logo-divider {
+            width: 1px;
+            height: 28px;
+            background: rgba(255,255,255,.2)
+        }
+
+        .logo-bar .nm-logo {
+            height: 38px;
+            opacity: .85
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 24px;
+            right: 40px;
+            z-index: 100;
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500
+        }
+
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .nav-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .2);
+            cursor: pointer;
+            transition: all .3s
+        }
+
+        .nav-dots .dot.active {
+            background: var(--gold);
+            transform: scale(1.3)
+        }
+
+        .nav-arrows {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 16px
+        }
+
+        .nav-arrows button {
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: var(--white);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .3s
+        }
+
+        .nav-arrows button:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy)
+        }
+
+        .title-slide {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%)
+        }
+
+        .title-slide .slide-bg-overlay {
+            background: linear-gradient(135deg, rgba(11, 29, 58, .85), rgba(6, 18, 37, .7))
+        }
+
+        .question-slide {
+            background: linear-gradient(135deg, var(--navy) 0%, #0F2847 100%)
+        }
+
+        .question-slide h2 {
+            font-size: clamp(32px, 4vw, 56px)
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(201, 168, 76, .15);
+            color: var(--gold);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px
+        }
+
+        .big-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 3.5vw, 44px);
+            font-style: italic;
+            color: var(--gold-light);
+            line-height: 1.4;
+            max-width: 850px;
+            margin: 0 auto
+        }
+
+        .big-quote::before {
+            content: '"';
+            font-size: 80px;
+            color: var(--gold);
+            opacity: .4;
+            display: block;
+            line-height: .5;
+            margin-bottom: 10px
+        }
+
+        .audience-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 40px;
+            margin-top: 24px;
+            text-align: left;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .audience-list li {
+            font-size: 18px;
+            color: var(--text-body);
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .audience-list li::before {
+            content: '✦';
+            color: var(--gold);
+            font-size: 14px
+        }
+
+        .speaker-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px
+        }
+
+        .speaker-card {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center
+        }
+
+        .speaker-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            margin-bottom: 16px
+        }
+
+        .speaker-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--white);
+            margin-bottom: 4px
+        }
+
+        .speaker-card .role {
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px
+        }
+
+        .speaker-card p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.6
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 30px
+        }
+
+        .pain-card {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: all .3s
+        }
+
+        .pain-card:hover {
+            border-color: var(--red);
+            transform: translateY(-4px)
+        }
+
+        .pain-card .icon {
+            font-size: 40px;
+            margin-bottom: 12px
+        }
+
+        .pain-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--white)
+        }
+
+        .pain-card p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.5
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, rgba(201, 168, 76, .08), rgba(201, 168, 76, .02));
+            border: 1px solid rgba(201, 168, 76, .2);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: all .3s
+        }
+
+        .solution-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(201, 168, 76, .15)
+        }
+
+        .solution-card .icon {
+            font-size: 40px;
+            margin-bottom: 12px
+        }
+
+        .solution-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--gold)
+        }
+
+        .solution-card p {
+            font-size: 15px;
+            color: var(--text-body);
+            line-height: 1.5
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 36px
+        }
+
+        .stat-item {
+            text-align: center
+        }
+
+        .stat-item .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--gold)
+        }
+
+        .stat-item .label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .checklist {
+            list-style: none;
+            text-align: left;
+            max-width: 650px;
+            margin: 24px auto 0
+        }
+
+        .checklist li {
+            font-size: 18px;
+            color: var(--text-body);
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .checklist li .check {
+            color: var(--gold);
+            font-size: 20px;
+            flex-shrink: 0
+        }
+
+        .framework-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px
+        }
+
+        .framework-col {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(201, 168, 76, .2);
+            border-radius: 20px;
+            padding: 32px 28px;
+            text-align: left
+        }
+
+        .framework-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--gold);
+            margin-bottom: 6px;
+            text-align: center
+        }
+
+        .framework-col .col-role {
+            font-size: 13px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-align: center;
+            margin-bottom: 18px;
+            font-weight: 600
+        }
+
+        .framework-col ul {
+            list-style: none;
+            padding: 0
+        }
+
+        .framework-col ul li {
+            font-size: 16px;
+            color: var(--text-body);
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .framework-col ul li .fw-icon {
+            color: var(--gold);
+            font-size: 16px;
+            flex-shrink: 0
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(201, 168, 76, .15);
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: all .3s
+        }
+
+        .benefit-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px)
+        }
+
+        .benefit-card .b-icon {
+            font-size: 32px;
+            margin-bottom: 10px
+        }
+
+        .benefit-card h5 {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            color: var(--gold-light);
+            margin-bottom: 6px
+        }
+
+        .benefit-card p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.5
+        }
+
+        .cta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 30px
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(201, 168, 76, .12), rgba(201, 168, 76, .04));
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 36px 32px;
+            text-align: center
+        }
+
+        .cta-box h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--white);
+            margin-bottom: 8px
+        }
+
+        .cta-box p {
+            font-size: 15px;
+            color: var(--gray);
+            margin-bottom: 16px
+        }
+
+        .cta-box a {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--gold);
+            color: var(--navy-dark);
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all .3s;
+            letter-spacing: .5px
+        }
+
+        .cta-box a:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 168, 76, .3)
+        }
+
+        .cta-box .contact-info {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--gold-light)
+        }
+
+        .nm-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(201, 168, 76, .1);
+            border: 1px solid rgba(201, 168, 76, .25);
+            border-radius: 8px;
+            padding: 6px 14px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--gold-light);
+            font-weight: 600;
+            letter-spacing: .5px
+        }
+
+        @media(max-width:768px) {
+            .slide {
+                padding: 30px 24px
+            }
+
+            .pain-grid,
+            .solution-grid,
+            .speaker-grid,
+            .framework-grid,
+            .benefit-grid,
+            .cta-grid {
+                grid-template-columns: 1fr
+            }
+
+            .audience-list {
+                grid-template-columns: 1fr
+            }
+
+            .stat-row {
+                flex-direction: column;
+                gap: 24px
+            }
+
+            .logo-bar {
+                left: 16px;
+                top: 12px
+            }
+
+            .nav-dots {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="logo-bar">
+        <img src="https://assets.cdn.filesafe.space/7ddkjb0m1qKwq9PPcv33/media/69dfcc94db7c222f716015d7.png"
+            alt="Costaras Law" onerror="this.style.display='none'">
+        <div class="logo-divider"></div>
+        <img class="nm-logo" src="Northwestern-Mutual-Stacked-Logo White.png"
+            alt="Northwestern Mutual" onerror="this.style.display='none'">
+    </div>
+
+    <div class="nav-dots" id="navDots"></div>
+    <div class="nav-arrows">
+        <button onclick="prevSlide()" aria-label="Previous">&#8592;</button>
+        <button onclick="nextSlide()" aria-label="Next">&#8594;</button>
+    </div>
+    <div class="slide-counter" id="slideCounter"></div>
+
+    <div class="deck" id="deck">
+
+        <!-- SLIDE 1: TITLE -->
+        <div class="slide title-slide active">
+            <div class="slide-bg">
+                <img src="hero_legacy_sunset.png" alt="" onerror="this.parentElement.style.display='none'">
+                <div class="slide-bg-overlay"
+                    style="background:linear-gradient(135deg,rgba(6,18,37,.88),rgba(11,29,58,.75))"></div>
+            </div>
+            <div class="slide-content">
+                <div class="tag">Free Live Webinar · Wednesday, May 6 · 6:00 PM</div>
+                <h1>Leaving a <span class="gold">Lasting Legacy</span></h1>
+                <div class="accent-line"></div>
+                <p style="font-size:clamp(18px,1.8vw,24px);color:var(--off-white)">Private Trust & Wealth Protection
+                </p>
+                <p style="margin-top:28px;font-size:16px;color:var(--gold)">With DaVaughn Simms & Nicholas Costaras,
+                    Esq.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: OPENING HOOK -->
+        <div class="slide question-slide">
+            <div class="slide-content">
+                <div class="big-quote">
+                    What happens to everything you've worked for… when you're no longer here to protect it?
+                </div>
+                <p style="margin-top:30px;font-size:18px">Tonight, we answer that question — with a plan.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: THIS IS FOR YOU -->
+        <div class="slide" style="background:linear-gradient(180deg,var(--navy-dark),var(--navy))">
+            <div class="slide-content">
+                <div class="tag">This Session Was Built For You</div>
+                <h2>Who's in the <span class="gold">Room</span> Tonight?</h2>
+                <div class="accent-line"></div>
+                <ul class="audience-list">
+                    <li>Business owners protecting what they've built</li>
+                    <li>Entrepreneurs scaling toward generational wealth</li>
+                    <li>Families with real estate, investments, or savings</li>
+                    <li>Parents who want their children covered</li>
+                    <li>Professionals planning for the next chapter</li>
+                    <li>Anyone tired of "figuring it out later"</li>
+                </ul>
+                <p style="margin-top:28px;font-style:italic;color:var(--gold-light)">If you've ever wondered whether
+                    your family is truly protected — you're in the right place.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: MEET YOUR SPEAKERS -->
+        <div class="slide" style="background:var(--navy-dark)">
+            <div class="slide-content">
+                <div class="tag">Your Speakers Tonight</div>
+                <h2>Meet Your <span class="gold">Guides</span></h2>
+                <div class="accent-line"></div>
+                <div class="speaker-grid">
+                    <div class="speaker-card">
+                        <img src="https://media.licdn.com/dms/image/v2/D5603AQG5H-e7k3wiNg/profile-displayphoto-crop_800_800/B56Zzf8BxKKcAI-/0/1773283582106?e=1778716800&v=beta&t=78DPrwqo7GwUumkxkYemjipp7-81FW-33b9-FHYpvRo" alt="DaVaughn Simms"
+                            onerror="this.style.display='none'">
+                        <h4>DaVaughn Simms</h4>
+                        <div class="role">Financial Representative · Northwestern Mutual</div>
+                        <p>Empowering families and business owners to live financially free and leave a lasting legacy — through life insurance, retirement planning, and multigenerational wealth strategies.</p>
+                        <div class="nm-badge">⭐ AAA Rated · $9.2B in Dividends Expected in 2026</div>
+                    </div>
+                    <div class="speaker-card">
+                        <img src="https://virteomcdn.blob.core.windows.net/wordpress-costaraslaw/2026/01/Nicholas-Costaras-Attorney-1-1.png" alt="Nicholas Costaras, Esq."
+                            onerror="this.style.display='none'">
+                        <h4>Nicholas Costaras, Esq.</h4>
+                        <div class="role">Founder & Managing Attorney · Costaras Law</div>
+                        <p>Serving Northern Ohio since 2011 — estate planning, trust structuring, business formation, and contract strategy for entrepreneurs, investors, and families building lasting legacies.</p>
+                        <div class="nm-badge">⭐ 5.0 Google Rating · Flat-Fee Pricing · Ohio Licensed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: THE HARD TRUTH -->
+        <div class="slide question-slide">
+            <div class="slide-bg">
+                <img src="pain_broken_legacy.png" alt="" onerror="this.parentElement.style.display='none'">
+                <div class="slide-bg-overlay"
+                    style="background:linear-gradient(135deg,rgba(6,18,37,.92),rgba(11,29,58,.88))"></div>
+            </div>
+            <div class="slide-content">
+                <p style="font-size:14px;text-transform:uppercase;letter-spacing:2px;color:var(--red);margin-bottom:20px">
+                    The Hard Truth</p>
+                <div class="big-quote" style="color:var(--off-white)">
+                    Most families don't find out there's a problem until it's already too late.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: WHAT'S AT RISK -->
+        <div class="slide" style="background:linear-gradient(180deg,#0a1628,var(--navy-dark))">
+            <div class="slide-content">
+                <div class="tag" style="background:rgba(239,68,68,.12);color:var(--red)">Without a Plan</div>
+                <h2>What's <span style="color:var(--red)">at Risk</span></h2>
+                <div class="accent-line" style="background:linear-gradient(90deg,var(--red),var(--red-light))"></div>
+                <div class="pain-grid">
+                    <div class="pain-card">
+                        <div class="icon">💔</div>
+                        <h4>Family Hurt</h4>
+                        <p>Arguments over assets. Siblings in court. Relationships shattered over decisions that were
+                            never documented.</p>
+                    </div>
+                    <div class="pain-card">
+                        <div class="icon">📉</div>
+                        <h4>Finances Fragmented</h4>
+                        <p>Probate fees. Tax penalties. Creditors. Without structure, wealth doesn't transfer — it
+                            evaporates.</p>
+                    </div>
+                    <div class="pain-card">
+                        <div class="icon">🪦</div>
+                        <h4>Legacy Destroyed</h4>
+                        <p>Everything you built — your business, your property, your name — lost to a system that
+                            doesn't know your wishes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: THE NUMBERS -->
+        <div class="slide" style="background:var(--navy)">
+            <div class="slide-content">
+                <h2>The Numbers Don't Lie</h2>
+                <div class="accent-line"></div>
+                <div class="stat-row">
+                    <div class="stat-item">
+                        <div class="num">67%</div>
+                        <div class="label">of Americans have<br>no estate plan</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num">$30K+</div>
+                        <div class="label">average cost<br>of probate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num">12 mo</div>
+                        <div class="label">average time<br>for probate</div>
+                    </div>
+                </div>
+                <p style="margin-top:36px;font-style:italic;color:var(--gold-light)">This is preventable — with the
+                    right plan, the right structure, and the right team.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: THE GOOD NEWS -->
+        <div class="slide question-slide">
+            <div class="slide-content">
+                <p style="font-size:14px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:20px">
+                    The Good News</p>
+                <div class="big-quote">
+                    There is a clear, proven path to protect everything that matters.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: YOUR LEGACY, PROTECTED -->
+        <div class="slide" style="background:linear-gradient(180deg,var(--navy-dark),#0F2847)">
+            <div class="slide-content">
+                <div class="tag">With the Right Plan</div>
+                <h2>Your Legacy, <span class="gold">Protected</span></h2>
+                <div class="accent-line"></div>
+                <div class="solution-grid">
+                    <div class="solution-card">
+                        <div class="icon">🛡️</div>
+                        <h4>Peace of Mind</h4>
+                        <p>Your wishes documented, legally enforceable, and crystal clear.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="icon">👨‍👩‍👧‍👦</div>
+                        <h4>Family Safe</h4>
+                        <p>No arguments. No confusion. Your family knows exactly what to do — and they're taken care
+                            of.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="icon">💰</div>
+                        <h4>Finances Protected</h4>
+                        <p>Skip probate. Minimize taxes. Shield assets from creditors and lawsuits.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="icon">🌳</div>
+                        <h4>Legacy Eternalized</h4>
+                        <p>Your wealth, your name, and your values — passed down exactly as you intended.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: CSL — THE ESTATE PLANNING DOCUMENTS [NICHOLAS] -->
+        <div class="slide" style="background:var(--navy)">
+            <div class="slide-content">
+                <div class="tag">⚖️ Nicholas Costaras, Esq. · Costaras Law</div>
+                <h2>Your Estate Plan, <span class="gold">Documented</span></h2>
+                <div class="accent-line"></div>
+                <p style="margin-bottom:28px;font-size:17px">Every complete estate plan includes these core legal documents — each one serves a specific, critical purpose.</p>
+                <div class="solution-grid">
+                    <div class="solution-card">
+                        <div class="icon">📜</div>
+                        <h4>Last Will & Testament</h4>
+                        <p>Names guardians for minor children, directs asset distribution, and appoints your executor.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="icon">🏛️</div>
+                        <h4>Revocable Living Trust</h4>
+                        <p>Keeps assets out of probate, maintains privacy, and gives you full control while you're alive.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="icon">✍️</div>
+                        <h4>Powers of Attorney</h4>
+                        <p>Financial POA and Healthcare POA — appoints someone to act on your behalf if you're incapacitated.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="icon">💊</div>
+                        <h4>Living Will</h4>
+                        <p>Documents your medical wishes — end-of-life care, life support, and treatment preferences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: WHY NOT JUST USE AI? [NICHOLAS] -->
+        <div class="slide" style="background:linear-gradient(180deg,var(--navy-dark),#0F2847)">
+            <div class="slide-content">
+                <div class="tag">⚖️ Nicholas Costaras, Esq. · Costaras Law</div>
+                <h2>"Can't I Just Use <span class="gold">AI</span> for This?"</h2>
+                <div class="accent-line"></div>
+                <p style="margin-bottom:28px;font-size:17px">LegalZoom, ChatGPT, and online templates give you documents. We give you a <strong style="color:var(--gold)">strategy</strong>.</p>
+                <div class="framework-grid">
+                    <div class="framework-col" style="border-color:rgba(239,68,68,.3)">
+                        <h4 style="color:var(--red)">🤖 AI / DIY Platforms</h4>
+                        <div class="col-role" style="color:var(--red-light)">LegalZoom · ChatGPT · Online Templates</div>
+                        <ul>
+                            <li><span class="fw-icon" style="color:var(--red)">✗</span> Generic, one-size-fits-all documents</li>
+                            <li><span class="fw-icon" style="color:var(--red)">✗</span> No understanding of Ohio-specific law</li>
+                            <li><span class="fw-icon" style="color:var(--red)">✗</span> No coordination between legal & financial</li>
+                            <li><span class="fw-icon" style="color:var(--red)">✗</span> No one reviews your full picture</li>
+                            <li><span class="fw-icon" style="color:var(--red)">✗</span> If it's wrong, there's no one to call</li>
+                        </ul>
+                    </div>
+                    <div class="framework-col">
+                        <h4>⚖️ Working with an Attorney</h4>
+                        <div class="col-role">Costaras Law · Personalized Strategy</div>
+                        <ul>
+                            <li><span class="fw-icon">✦</span> Custom-drafted for your family & assets</li>
+                            <li><span class="fw-icon">✦</span> Built on Ohio trust & probate law</li>
+                            <li><span class="fw-icon">✦</span> Coordinated with your financial advisor</li>
+                            <li><span class="fw-icon">✦</span> Full review: accounts, deeds, beneficiaries</li>
+                            <li><span class="fw-icon">✦</span> Ongoing relationship — not a transaction</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top:24px;font-style:italic;color:var(--gold-light)">AI can write a document. It can't protect your family.</p>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 12: AI PITFALLS FOR LIFE INSURANCE [DAVAUGHN] -->
+        <div class="slide" style="background:linear-gradient(180deg,#0F2847,var(--navy))">
+            <div class="slide-content">
+                <div class="tag">💎 DaVaughn Simms · Northwestern Mutual</div>
+                <h2>"I'll Just Buy It <span class="gold">Online</span>, Right?"</h2>
+                <div class="accent-line"></div>
+                <p style="margin-bottom:28px;font-size:17px">Online quoting tools and AI calculators can give you a number. They can't give you a <strong style="color:var(--gold)">plan</strong>.</p>
+                <div class="framework-grid">
+                    <div class="framework-col" style="border-color:rgba(239,68,68,.3)">
+                        <h4 style="color:var(--red)">🤖 Online / DIY Insurance</h4>
+                        <div class="col-role" style="color:var(--red-light)">Quote Sites · AI Calculators · Direct-to-Consumer</div>
+                        <ul>
+                            <li><span class="fw-icon" style="color:var(--red)">✗</span> Cookie-cutter coverage — no needs analysis</li>
+                            <li><span class="fw-icon" style="color:var(--red)">✗</span> Can't coordinate with your trust or estate plan</li>
+                            <li><span class="fw-icon" style="color:var(--red)">✗</span> Missing riders that protect against disability or chronic illness</li>
+                            <li><span class="fw-icon" style="color:var(--red)">✗</span> No one explains cash value, dividends, or tax advantages</li>
+                            <li><span class="fw-icon" style="color:var(--red)">✗</span> No annual reviews — your policy never evolves with your life</li>
+                        </ul>
+                    </div>
+                    <div class="framework-col">
+                        <h4>💎 Working with an Advisor</h4>
+                        <div class="col-role">Northwestern Mutual · Personalized Strategy</div>
+                        <ul>
+                            <li><span class="fw-icon">✦</span> Full financial needs analysis before any recommendation</li>
+                            <li><span class="fw-icon">✦</span> Policy structured to work inside your trust</li>
+                            <li><span class="fw-icon">✦</span> Living benefits: chronic illness, disability, long-term care riders</li>
+                            <li><span class="fw-icon">✦</span> Tax-advantaged cash value + dividend participation explained</li>
+                            <li><span class="fw-icon">✦</span> Annual reviews — your plan grows as your family grows</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top:24px;font-style:italic;color:var(--gold-light)">A quote isn't a plan. A plan protects your family.</p>
+            </div>
+        </div>
+
+        <div class="slide" style="background:var(--navy)">
+            <div class="slide-content">
+                <div class="tag">💎 DaVaughn Simms · Northwestern Mutual</div>
+                <h2>Life Insurance as a <span class="gold">Wealth Engine</span></h2>
+                <div class="accent-line"></div>
+                <p style="margin-bottom:28px;font-size:17px">Life insurance isn't just a death benefit — it's a living, breathing financial strategy.</p>
+                <div class="benefit-grid">
+                    <div class="benefit-card">
+                        <div class="b-icon">🏦</div>
+                        <h5>Tax-Free Death Benefit</h5>
+                        <p>Immediate, tax-free liquidity for your family when they need it most.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="b-icon">📈</div>
+                        <h5>Tax-Deferred Growth</h5>
+                        <p>Cash value grows tax-deferred under IRS Code 7702 — accessible during your lifetime.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="b-icon">🔒</div>
+                        <h5>Not Tied to the Market</h5>
+                        <p>Your cash value isn't linked to the stock market. Grows regardless of volatility.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: DAVAUGHN — WHAT IT PROTECTS [DAVAUGHN] -->
+        <div class="slide" style="background:linear-gradient(180deg,var(--navy-dark),var(--navy))">
+            <div class="slide-content">
+                <div class="tag">💎 DaVaughn Simms · Northwestern Mutual</div>
+                <h2>What Life Insurance <span class="gold">Actually Covers</span></h2>
+                <div class="accent-line"></div>
+                <div class="benefit-grid">
+                    <div class="benefit-card">
+                        <div class="b-icon">🏡</div>
+                        <h5>Debt & Mortgage Payoff</h5>
+                        <p>Pay off your home, car loans, credit cards, and student loans — instantly.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="b-icon">💼</div>
+                        <h5>Income Replacement</h5>
+                        <p>Replace years of lost salary so your family's standard of living stays intact.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="b-icon">🎓</div>
+                        <h5>Fund Education & Care</h5>
+                        <p>Provide for your kids' college education and caring for aging parents.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="b-icon">🌅</div>
+                        <h5>Retirement Safety Net</h5>
+                        <p>In down markets, access cash value instead of selling equities at a loss.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="b-icon">🏢</div>
+                        <h5>Business Continuity</h5>
+                        <p>Key person insurance and buy-sell funding to keep your business running.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="b-icon">🌳</div>
+                        <h5>Generational Wealth</h5>
+                        <p>Create a financial legacy that compounds across generations — tax-advantaged.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE: THE ROCKEFELLER METHOD [SHARED] -->
+        <div class="slide" style="background:linear-gradient(135deg,#0a1628,var(--navy))">
+            <div class="slide-content">
+                <div class="tag">⚖️ + 💎 · Nicholas & DaVaughn</div>
+                <h2>The <span class="gold">Rockefeller Method</span></h2>
+                <div class="accent-line"></div>
+                <p style="margin-bottom:6px;font-size:20px;color:var(--off-white)">Life Insurance + Trust = The Complete Shield</p>
+                <p style="margin-bottom:28px;font-size:17px">The wealthiest families in America didn't just earn money — they <strong style="color:var(--gold)">structured</strong> it. Here's how.</p>
+                <div class="pain-grid">
+                    <div class="solution-card">
+                        <div class="icon">🏰</div>
+                        <h4>Protect Family Wealth</h4>
+                        <p>A life insurance trust keeps family wealth safe for future generations — shielded from probate, public record, and outside threats.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="icon">🤝</div>
+                        <h4>Support What Matters</h4>
+                        <p>When someone passes away, the money flows directly into the trust to support the family, the business, and the legacy — immediately.</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="icon">🔐</div>
+                        <h4>Shield & Grow</h4>
+                        <p>The trust protects the money from taxes, lawsuits, and poor financial decisions — so the family can keep growing wealth for generations.</p>
+                    </div>
+                </div>
+                <div style="margin-top:32px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:14px;padding:20px 28px;max-width:700px;margin-left:auto;margin-right:auto">
+                    <p style="font-size:16px;color:var(--off-white);line-height:1.7;margin:0">
+                        <strong style="color:var(--red)">Without a trust:</strong> Insurance pays out → exposed to taxes, lawsuits & poor decisions → wealth disappears in one generation<br>
+                        <strong style="color:var(--gold)">With a trust:</strong> Insurance pays out → trust protects & distributes → family wealth compounds for generations
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q&A [SHARED] -->
+        <div class="slide question-slide">
+            <div class="slide-content">
+                <h2 style="font-size:clamp(36px,4.5vw,60px)">Questions<span class="gold">?</span></h2>
+                <div class="accent-line"></div>
+                <p style="font-size:20px;margin-top:16px">This is your time. Ask anything.</p>
+                <p style="margin-top:24px;font-size:16px;color:var(--gray)">Drop your questions in the chat or unmute to
+                    ask live.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: NEXT STEPS [SHARED] -->
+        <div class="slide" style="background:linear-gradient(135deg,var(--navy-dark),var(--navy))">
+            <div class="slide-content">
+                <div class="tag">Your Next Step</div>
+                <h2>Don't Let Tonight Be <span class="gold">Just a Webinar</span></h2>
+                <div class="accent-line"></div>
+                <div class="cta-grid">
+                    <div class="cta-box">
+                        <h4>⚖️ Legal Strategy</h4>
+                        <p>Book a private consultation with Nicholas Costaras, Esq. to discuss your trust, estate plan,
+                            and asset protection.</p>
+                        <a href="https://costaraslaw.com/contact">Connect with Nicholas →</a>
+                        <div class="contact-info">costaraslaw.com · nicholas@costaraslaw.com</div>
+                    </div>
+                    <div class="cta-box">
+                        <h4>💎 Financial Strategy</h4>
+                        <p>Connect with DaVaughn Simms to explore life insurance, wealth management, and financial
+                            protection.</p>
+                        <a href="https://davaughnsims.nm.com" target="_blank">Connect with DaVaughn →</a>
+                        <div class="contact-info">davaughn.sims@nm.com · 216-241-5840</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: CLOSING [SHARED] -->
+        <div class="slide title-slide">
+            <div class="slide-bg">
+                <img src="hero_legacy_sunset.png" alt="" onerror="this.parentElement.style.display='none'">
+                <div class="slide-bg-overlay"
+                    style="background:linear-gradient(135deg,rgba(6,18,37,.92),rgba(11,29,58,.85))"></div>
+            </div>
+            <div class="slide-content">
+                <h1>Your Legacy <span class="gold">Starts Now</span></h1>
+                <div class="accent-line"></div>
+                <p style="font-size:20px;color:var(--off-white)">Thank you for being here tonight.</p>
+                <p style="margin-top:20px;color:var(--gold);font-size:16px;font-weight:600">DaVaughn Simms · Nicholas
+                    Costaras, Esq.</p>
+                <p style="margin-top:28px;display:inline-block;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);border-radius:12px;padding:14px 28px;font-size:18px;font-weight:700;color:var(--gold-light);letter-spacing:.3px">If you're interested in scheduling a consult, please stick around after the presentation.</p>
+        </div>
+
+    </div>
+
+    <script>
+        let current = 0;
+        const slides = document.querySelectorAll('.slide');
+        const total = slides.length;
+        const counter = document.getElementById('slideCounter');
+        const dotsContainer = document.getElementById('navDots');
+
+        for (let i = 0; i < total; i++) {
+            const d = document.createElement('div');
+            d.className = 'dot' + (i === 0 ? ' active' : '');
+            d.onclick = () => goTo(i);
+            dotsContainer.appendChild(d);
+        }
+
+        function updateUI() {
+            slides.forEach((s, i) => { s.classList.toggle('active', i === current) });
+            dotsContainer.querySelectorAll('.dot').forEach((d, i) => { d.classList.toggle('active', i === current) });
+            counter.textContent = `${current + 1} / ${total}`;
+        }
+
+        function nextSlide() { if (current < total - 1) { current++; updateUI() } }
+        function prevSlide() { if (current > 0) { current--; updateUI() } }
+        function goTo(i) { current = i; updateUI() }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') nextSlide();
+            if (e.key === 'ArrowLeft' || e.key === 'Backspace') prevSlide();
+        });
+
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX });
+        document.addEventListener('touchend', e => {
+            const diff = touchStartX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide() }
+        });
+
+        updateUI();
+    </script>
+</body>
+
+</html>

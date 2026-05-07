@@ -1,0 +1,196 @@
+/*
+=============================================================
+  COSTARAS LAW — Thank You Page Styles
+  WHERE TO ADD: WordPress Admin → Appearance → Customize →
+  Additional CSS → Paste this entire block → Publish
+=============================================================
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+.cltk-page{--cl-navy:#0B1D3A;--cl-navy-l:#132C54;--cl-navy-m:#0F2444;--cl-navy-d:#06101F;--cl-gold:#C9A84C;--cl-gold-l:#D4BA6A;--cl-gold-glow:rgba(201,168,76,0.16);--cl-white:#ffffff;--cl-h:'Playfair Display',Georgia,serif;--cl-b:'Inter','Helvetica Neue',Arial,sans-serif;--cl-r-sm:6px;--cl-r-md:12px;--cl-r-lg:20px;--cl-r-xl:30px;--cl-sgold:0 4px 24px rgba(201,168,76,0.25);--cl-smd:0 8px 32px rgba(11,29,58,0.14);font-family:var(--cl-b);-webkit-font-smoothing:antialiased;color:var(--cl-white);background:linear-gradient(160deg,var(--cl-navy-d) 0%,var(--cl-navy) 55%,var(--cl-navy-m) 100%);position:relative;overflow:hidden;width:100%;box-sizing:border-box}
+.cltk-page *,.cltk-page *::before,.cltk-page *::after{box-sizing:border-box;margin:0;padding:0}
+.cltk-page a{text-decoration:none}
+.cltk-page ul{list-style:none}
+.cltk-page button{font-family:var(--cl-b)}
+.cltk-page img{max-width:100%;height:auto;display:block}
+.cltk-page::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 15% 5%,rgba(201,168,76,0.07) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 85% 90%,rgba(19,44,84,0.5) 0%,transparent 70%);z-index:0}
+.cltk-gold-bar{height:3px;background:linear-gradient(90deg,transparent,var(--cl-gold),var(--cl-gold-l),var(--cl-gold),transparent);width:100%;position:relative;z-index:2}
+.cltk-wrap{max-width:860px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.cltk-section{padding:64px 0}
+.cltk-section--sm{padding:48px 0}
+.cltk-section--lg{padding:80px 0}
+.cltk-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.2),transparent);position:relative;z-index:1}
+.cltk-label{display:block;font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--cl-gold);margin-bottom:12px}
+.cltk-heading{font-family:var(--cl-h);font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:var(--cl-white);line-height:1.2;margin-bottom:14px}
+.cltk-heading--xl{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}
+.cltk-heading span{background:linear-gradient(135deg,var(--cl-gold) 0%,var(--cl-gold-l) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cltk-lead{font-size:1.2rem;color:rgba(255,255,255,0.7);line-height:1.85;max-width:580px;margin-bottom:0}
+@keyframes cltk-fade-down{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cltk-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes cltk-pulse{0%,100%{opacity:1}50%{opacity:0.35}}
+.cltk-reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease}
+.cltk-reveal.cltk-visible{opacity:1;transform:translateY(0)}
+
+/* HERO */
+.cltk-hero{padding:52px 0 40px;text-align:center;position:relative;z-index:1}
+.cltk-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:100px;padding:8px 20px;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--cl-gold);margin-bottom:32px;animation:cltk-fade-down 0.7s ease both}
+.cltk-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--cl-gold);animation:cltk-pulse 2s infinite;flex-shrink:0}
+.cltk-hero-sub{font-size:1.18rem;color:rgba(255,255,255,0.7);max-width:580px;margin:0 auto 40px;line-height:1.9;animation:cltk-fade-down 0.8s 0.15s ease both}
+.cltk-confirm{display:flex;align-items:flex-start;gap:18px;background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.25);border-radius:var(--cl-r-lg);padding:24px 28px;max-width:520px;margin:0 auto;text-align:left;animation:cltk-fade-down 0.8s 0.25s ease both;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cltk-confirm-icon{width:52px;height:52px;min-width:52px;background:linear-gradient(135deg,var(--cl-gold),var(--cl-gold-l));border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--cl-sgold)}
+.cltk-confirm-icon svg{width:26px;height:26px;stroke:var(--cl-navy-d);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cltk-confirm-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--cl-gold);margin-bottom:5px}
+.cltk-confirm-text{font-size:1.05rem;color:var(--cl-white);font-weight:500;line-height:1.65}
+
+/* STEPS */
+.cltk-steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.cltk-step{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--cl-r-md);padding:28px 24px;transition:border-color 0.3s,transform 0.3s,background 0.3s}
+.cltk-step:hover{border-color:rgba(201,168,76,0.28);background:rgba(201,168,76,0.04);transform:translateY(-4px)}
+.cltk-step-num{font-family:var(--cl-h);font-size:2.2rem;font-weight:800;color:var(--cl-gold);opacity:0.28;line-height:1;margin-bottom:14px}
+.cltk-step h3{font-family:var(--cl-h);font-size:1.2rem;font-weight:700;color:var(--cl-white);margin-bottom:10px;line-height:1.3}
+.cltk-step p{font-size:1rem;color:rgba(255,255,255,0.62);line-height:1.75}
+
+/* GIFT BOX */
+.cltk-gift-box{background:linear-gradient(135deg,rgba(201,168,76,0.06) 0%,rgba(255,255,255,0.02) 100%);border:1px solid rgba(201,168,76,0.3);border-radius:var(--cl-r-xl);overflow:hidden;position:relative}
+.cltk-gift-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--cl-gold),var(--cl-gold-l),var(--cl-gold),transparent)}
+.cltk-gift-head{padding:44px 36px 32px;text-align:center}
+.cltk-ribbon{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--cl-gold),var(--cl-gold-l));color:var(--cl-navy-d);padding:8px 22px;border-radius:100px;font-size:10px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:22px;box-shadow:var(--cl-sgold)}
+.cltk-gift-desc{font-size:1.1rem;color:rgba(255,255,255,0.68);max-width:540px;margin:0 auto;line-height:1.85}
+.cltk-cl-body{padding:0 36px 44px}
+.cltk-cl-banner{display:flex;align-items:flex-start;gap:14px;background:rgba(11,29,58,0.55);border-left:3px solid var(--cl-gold);border-radius:var(--cl-r-md);padding:18px 22px;margin-bottom:26px}
+.cltk-cl-banner svg{width:20px;height:20px;min-width:20px;stroke:var(--cl-gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.cltk-cl-banner p{font-size:1rem;color:rgba(255,255,255,0.78);line-height:1.7}
+.cltk-cl-banner strong{color:var(--cl-gold)}
+
+/* TABS */
+.cltk-tabs{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none}
+.cltk-tabs::-webkit-scrollbar{display:none}
+.cltk-tab{padding:9px 18px;border-radius:100px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:rgba(255,255,255,0.5);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.25s;white-space:nowrap;flex-shrink:0;appearance:none;-webkit-appearance:none}
+.cltk-tab:hover{border-color:rgba(201,168,76,0.35);color:rgba(255,255,255,0.85)}
+.cltk-tab.active{background:var(--cl-gold);border-color:var(--cl-gold);color:var(--cl-navy-d);font-weight:700}
+.cltk-cat{display:none}
+.cltk-cat.active{display:block;animation:cltk-fade-in 0.35s ease}
+.cltk-cat-title{font-family:var(--cl-h);font-size:1.1rem;font-weight:700;color:var(--cl-white);margin-bottom:5px}
+.cltk-cat-desc{font-size:1rem;color:rgba(255,255,255,0.55);margin-bottom:18px;line-height:1.65}
+.cltk-list{display:flex;flex-direction:column;gap:10px}
+.cltk-item{display:flex;align-items:flex-start;gap:14px;padding:15px 16px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:var(--cl-r-sm);cursor:pointer;transition:background 0.2s,border-color 0.2s;-webkit-tap-highlight-color:transparent}
+.cltk-item:hover{background:rgba(201,168,76,0.04);border-color:rgba(201,168,76,0.14)}
+.cltk-item.cltk-checked{background:rgba(201,168,76,0.08);border-color:rgba(201,168,76,0.3)}
+.cltk-item.cltk-checked .cltk-box{background:var(--cl-gold);border-color:var(--cl-gold)}
+.cltk-item.cltk-checked .cltk-box svg{opacity:1}
+.cltk-item.cltk-checked .cltk-item-text{color:var(--cl-gold-l)}
+.cltk-box{width:22px;height:22px;min-width:22px;border:2px solid rgba(255,255,255,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;margin-top:1px}
+.cltk-box svg{width:12px;height:12px;stroke:var(--cl-navy-d);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity 0.2s}
+.cltk-item-body{flex:1;min-width:0}
+.cltk-item-text{font-size:1.05rem;font-weight:500;color:rgba(255,255,255,0.88);line-height:1.55;transition:color 0.2s}
+.cltk-item-note{font-size:0.92rem;color:rgba(255,255,255,0.45);margin-top:5px;line-height:1.55}
+
+/* PROGRESS */
+.cltk-progress{margin-top:28px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:var(--cl-r-md);padding:18px 22px}
+.cltk-progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.cltk-progress-lbl{font-size:0.83rem;font-weight:600;color:rgba(255,255,255,0.5)}
+.cltk-progress-num{font-size:0.83rem;font-weight:700;color:var(--cl-gold)}
+.cltk-bar-bg{height:8px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden}
+.cltk-bar-fill{height:100%;background:linear-gradient(90deg,var(--cl-gold),var(--cl-gold-l));border-radius:100px;width:0%;transition:width 0.5s cubic-bezier(0.4,0,0.2,1)}
+.cltk-progress-msg{margin-top:12px;font-size:0.97rem;color:rgba(255,255,255,0.48);text-align:center;min-height:20px;transition:color 0.3s;line-height:1.55}
+.cltk-progress-msg.cltk-done{color:var(--cl-gold);font-weight:600}
+.cltk-print-strip{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;padding:13px 20px;background:rgba(201,168,76,0.07);border:1px dashed rgba(201,168,76,0.25);border-radius:var(--cl-r-sm);cursor:pointer;transition:background 0.2s}
+.cltk-print-strip:hover{background:rgba(201,168,76,0.13)}
+.cltk-print-strip svg{width:17px;height:17px;stroke:var(--cl-gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.cltk-print-strip span{font-size:0.87rem;font-weight:600;color:var(--cl-gold)}
+
+/* EXPECT */
+.cltk-expect-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.cltk-expect-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:var(--cl-r-md);padding:26px 20px;text-align:center;transition:all 0.3s}
+.cltk-expect-card:hover{border-color:rgba(201,168,76,0.24);background:rgba(201,168,76,0.03);transform:translateY(-3px)}
+.cltk-expect-icon{width:46px;height:46px;margin:0 auto 14px;background:var(--cl-gold-glow);border:1px solid rgba(201,168,76,0.22);border-radius:11px;display:flex;align-items:center;justify-content:center}
+.cltk-expect-icon svg{width:21px;height:21px;stroke:var(--cl-gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cltk-expect-card h3{font-family:var(--cl-h);font-size:1.15rem;font-weight:700;color:var(--cl-white);margin-bottom:10px;line-height:1.3}
+.cltk-expect-card p{font-size:0.97rem;color:rgba(255,255,255,0.58);line-height:1.7}
+
+/* TESTIMONIALS */
+.cltk-testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.cltk-testi{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:var(--cl-r-md);padding:26px 22px;position:relative}
+.cltk-testi::before{content:'"';position:absolute;top:14px;left:22px;font-family:var(--cl-h);font-size:3.5rem;color:var(--cl-gold);opacity:0.18;line-height:1;pointer-events:none}
+.cltk-stars{display:flex;gap:3px;margin-bottom:12px}
+.cltk-stars svg{width:13px;height:13px;fill:var(--cl-gold)}
+.cltk-testi blockquote{font-size:1rem;color:rgba(255,255,255,0.72);line-height:1.8;font-style:italic;margin-bottom:14px}
+.cltk-testi-name{font-size:0.82rem;font-weight:700;color:var(--cl-gold)}
+.cltk-testi-role{font-size:0.77rem;color:rgba(255,255,255,0.32);margin-top:2px}
+
+/* FINAL CTA */
+.cltk-cta{text-align:center}
+.cltk-cta p{font-size:1.18rem;color:rgba(255,255,255,0.62);max-width:480px;margin:0 auto 36px;line-height:1.8}
+.cltk-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.cltk-btn-primary{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--cl-gold),var(--cl-gold-l));color:var(--cl-navy-d);font-family:var(--cl-b);font-size:0.95rem;font-weight:700;padding:15px 30px;border-radius:100px;border:none;cursor:pointer;transition:transform 0.25s,box-shadow 0.25s;box-shadow:var(--cl-sgold);letter-spacing:0.01em;text-decoration:none}
+.cltk-btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(201,168,76,0.42);color:var(--cl-navy-d)}
+.cltk-btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:rgba(255,255,255,0.6);font-family:var(--cl-b);font-size:0.9rem;font-weight:500;padding:14px 24px;border-radius:100px;border:1px solid rgba(255,255,255,0.13);cursor:pointer;transition:all 0.25s;text-decoration:none}
+.cltk-btn-secondary:hover{border-color:rgba(201,168,76,0.32);color:rgba(255,255,255,0.92)}
+.cltk-btn-primary svg,.cltk-btn-secondary svg{flex-shrink:0}
+
+/* FOOTER */
+.cltk-foot{background:rgba(0,0,0,0.25);border-top:1px solid rgba(255,255,255,0.04);padding:32px 20px;text-align:center;position:relative;z-index:1}
+.cltk-foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:16px}
+.cltk-foot-links a{font-size:0.84rem;color:rgba(255,255,255,0.32);transition:color 0.2s}
+.cltk-foot-links a:hover{color:var(--cl-gold)}
+.cltk-foot p{font-size:0.8rem;color:rgba(255,255,255,0.25);line-height:1.7;max-width:580px;margin:0 auto}
+.cltk-foot a{color:rgba(201,168,76,0.55);transition:color 0.2s}
+.cltk-foot a:hover{color:var(--cl-gold)}
+
+/* RESPONSIVE — TABLET */
+@media(max-width:900px){
+  .cltk-expect-grid{grid-template-columns:repeat(2,1fr)}
+  .cltk-testi-grid{grid-template-columns:repeat(2,1fr)}
+  .cltk-steps-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* RESPONSIVE — MOBILE */
+@media(max-width:640px){
+  .cltk-section{padding:44px 0}
+  .cltk-section--sm{padding:32px 0}
+  .cltk-section--lg{padding:52px 0}
+  .cltk-hero{padding:36px 0 28px}
+  .cltk-badge{font-size:10px;padding:7px 16px;margin-bottom:24px}
+  .cltk-hero-sub{font-size:0.97rem;margin-bottom:28px}
+  .cltk-confirm{flex-direction:column;align-items:center;text-align:center;padding:22px 20px}
+  .cltk-steps-grid{grid-template-columns:1fr;gap:14px}
+  .cltk-gift-head{padding:32px 20px 24px}
+  .cltk-cl-body{padding:0 20px 36px}
+  .cltk-tabs{flex-wrap:nowrap;gap:6px}
+  .cltk-tab{font-size:12px;padding:8px 14px}
+  .cltk-item{padding:14px;gap:12px}
+  .cltk-item-text{font-size:0.9rem}
+  .cltk-item-note{font-size:0.79rem}
+  .cltk-expect-grid{grid-template-columns:1fr;gap:14px;margin-top:28px}
+  .cltk-testi-grid{grid-template-columns:1fr;gap:14px;margin-top:28px}
+  .cltk-btns{flex-direction:column;align-items:stretch}
+  .cltk-btn-primary,.cltk-btn-secondary{justify-content:center;width:100%}
+  .cltk-progress-header{flex-direction:column;align-items:flex-start}
+  .cltk-foot-links{gap:14px}
+}
+
+/* RESPONSIVE — SMALL MOBILE */
+@media(max-width:400px){
+  .cltk-wrap{padding:0 14px}
+  .cltk-heading--xl{font-size:1.8rem}
+  .cltk-heading{font-size:1.5rem}
+  .cltk-gift-head{padding:28px 14px 20px}
+  .cltk-cl-body{padding:0 14px 28px}
+  .cltk-tab{font-size:11px;padding:7px 12px}
+}
+
+/* PRINT */
+@media print{
+  .cltk-page{background:#fff !important;color:#000}
+  .cltk-page::before{display:none}
+  .cltk-hero,.cltk-steps-grid,.cltk-expect-grid,.cltk-testi-grid,.cltk-cta,.cltk-foot,.cltk-divider,.cltk-gold-bar,.cltk-tabs,.cltk-print-strip,.cltk-cl-banner,.cltk-progress{display:none !important}
+  .cltk-gift-box{border:2px solid #0B1D3A;border-radius:0;background:#fff}
+  .cltk-gift-head h2{color:#0B1D3A}
+  .cltk-cat{display:block !important;margin-bottom:28px}
+  .cltk-cat-title{color:#0B1D3A}
+  .cltk-item{background:#fff;border:1px solid #ccc;border-radius:4px}
+  .cltk-item-text{color:#333}
+  .cltk-item-note{color:#666}
+  .cltk-ribbon{background:#0B1D3A;color:#fff;box-shadow:none}
+}

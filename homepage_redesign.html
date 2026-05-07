@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Costaras Law | Business & Estate Planning Attorneys — Northern Ohio</title>
+<meta name="description" content="Costaras Law — a modern boutique law firm serving Northern Ohio business owners and families with estate planning, business law, and contract review."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:ital,wght@1,400;1,600&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet"/>
+<style>
+/* =====================================================
+   COSTARAS LAW HOMEPAGE — BEAVER BUILDER READY
+   All classes prefixed .cl- to avoid theme conflicts.
+   No header/footer — those come from your BB theme.
+   ===================================================== */
+:root{
+  --cl-navy:#0F172A;
+  --cl-navy-light:#1E293B;
+  --cl-gold:#C9A84C;
+  --cl-gold-light:#E8C96A;
+  --cl-white:#FFFFFF;
+  --cl-light:#F8FAFC;
+  --cl-text:#334155;
+  --cl-muted:#64748B;
+  --cl-radius:14px;
+  --cl-shadow:0 4px 24px rgba(15,23,42,.10);
+}
+
+/* — BASE — */
+.cl-wrap{font-family:'Inter','DM Sans',sans-serif;color:var(--cl-text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+.cl-wrap *,.cl-wrap *::before,.cl-wrap *::after{box-sizing:border-box;margin:0;padding:0;}
+.cl-wrap h1,.cl-wrap h2,.cl-wrap h3,.cl-wrap h4{font-family:'Playfair Display',serif;color:var(--cl-navy);line-height:1.2;}
+.cl-wrap a{text-decoration:none;color:inherit;}
+.cl-wrap img{max-width:100%;display:block;}
+.cl-script{font-family:'Fraunces',serif;font-style:italic;color:var(--cl-gold);font-weight:400;}
+.cl-container{max-width:1180px;margin:0 auto;padding:0 24px;}
+.cl-section-label{display:inline-block;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cl-gold);margin-bottom:12px;}
+
+/* — BUTTONS — */
+.cl-btn-gold{display:inline-flex;align-items:center;gap:8px;background:var(--cl-gold);color:var(--cl-navy);font-family:'DM Sans',sans-serif;font-weight:600;font-size:.95rem;padding:14px 30px;border-radius:50px;border:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s;text-decoration:none;}
+.cl-btn-gold:hover{background:var(--cl-gold-light);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.35);}
+.cl-btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--cl-navy);font-family:'DM Sans',sans-serif;font-weight:600;font-size:.95rem;padding:13px 28px;border-radius:50px;border:2px solid var(--cl-navy);cursor:pointer;transition:all .2s;text-decoration:none;}
+.cl-btn-outline:hover{background:var(--cl-navy);color:var(--cl-white);}
+.cl-btn-outline-white{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--cl-white);font-family:'DM Sans',sans-serif;font-weight:600;font-size:.95rem;padding:13px 28px;border-radius:50px;border:2px solid rgba(255,255,255,.4);cursor:pointer;transition:all .2s;text-decoration:none;}
+.cl-btn-outline-white:hover{border-color:var(--cl-white);background:rgba(255,255,255,.1);}
+.cl-icon-circle{width:52px;height:52px;border-radius:50%;background:rgba(201,168,76,.12);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.cl-icon-circle .material-symbols-outlined{color:var(--cl-gold);font-size:24px;}
+
+/* — HERO — */
+.cl-hero{background:linear-gradient(135deg,#0F172A 0%,#1a2744 60%,#0d2040 100%);padding:80px 0 80px;position:relative;overflow:hidden;}
+.cl-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.cl-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1;}
+.cl-hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--cl-gold);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:50px;margin-bottom:24px;}
+.cl-hero-tag .material-symbols-outlined{font-size:16px;}
+.cl-hero .cl-hero-h1{font-size:clamp(2rem,4vw,3.4rem);color:#FFFFFF;margin-bottom:20px;font-weight:700;}
+.cl-hero-h1 .cl-gold{color:var(--cl-gold);}
+.cl-hero-sub{font-size:1.05rem;color:rgba(255,255,255,.75);margin-bottom:36px;font-weight:300;max-width:520px;line-height:1.7;}
+.cl-hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px;}
+.cl-hero-trust{display:flex;flex-wrap:wrap;gap:12px;}
+.cl-trust-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:10px 16px;border-radius:50px;}
+.cl-trust-pill .material-symbols-outlined{font-size:18px;color:var(--cl-gold);}
+.cl-trust-pill span{font-size:.82rem;color:rgba(255,255,255,.8);font-weight:500;}
+.cl-hero-visual{position:relative;}
+.cl-hero-photo-wrap{border-radius:20px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.45);}
+.cl-hero-photo-img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;}
+.cl-hero-photo-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,20,40,.55) 100%);pointer-events:none;}
+.cl-hero-badge-wrap{position:absolute;bottom:-16px;left:-16px;display:flex;flex-direction:column;gap:10px;z-index:2;}
+.cl-hero-badge{background:var(--cl-white);border-radius:12px;padding:12px 18px;box-shadow:0 8px 32px rgba(0,0,0,.15);display:flex;align-items:center;gap:10px;}
+.cl-hero-badge .material-symbols-outlined{font-size:20px;color:var(--cl-gold);}
+.cl-hero-badge-text strong{display:block;font-size:.85rem;color:var(--cl-navy);font-weight:600;}
+.cl-hero-badge-text span{font-size:.75rem;color:var(--cl-muted);}
+
+/* — TRUST BAR — */
+.cl-trust-bar{background:var(--cl-navy);padding:18px 0;overflow:hidden;border-top:1px solid rgba(201,168,76,.2);}
+.cl-marquee-track{display:flex;gap:0;animation:cl-marquee 30s linear infinite;width:max-content;}
+.cl-marquee-track:hover{animation-play-state:paused;}
+.cl-marquee-item{display:flex;align-items:center;gap:10px;padding:0 48px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.1);}
+.cl-marquee-item .material-symbols-outlined{font-size:18px;color:var(--cl-gold);font-family:'Material Symbols Outlined'!important;}
+.cl-marquee-item span:not(.material-symbols-outlined){font-family:'DM Sans',sans-serif;font-size:.85rem;color:rgba(255,255,255,.8);font-weight:500;}
+@keyframes cl-marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* — SERVICES — */
+.cl-services{padding:80px 0;background:var(--cl-light);}
+.cl-section-head{text-align:center;margin-bottom:52px;}
+.cl-section-head h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:14px;}
+.cl-section-head p{font-size:1rem;color:var(--cl-muted);max-width:520px;margin:0 auto;}
+.cl-services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.cl-service-card{background:var(--cl-white);border-radius:var(--cl-radius);padding:32px 28px;box-shadow:var(--cl-shadow);border:1px solid rgba(15,23,42,.06);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden;}
+.cl-service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cl-gold),var(--cl-gold-light));}
+.cl-service-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(15,23,42,.14);}
+.cl-service-card h3{font-size:1.25rem;margin-bottom:12px;}
+.cl-service-card p{font-size:.9rem;color:var(--cl-muted);margin-bottom:24px;line-height:1.65;}
+.cl-service-link{display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;color:var(--cl-gold);text-decoration:none;}
+.cl-service-link .material-symbols-outlined{font-size:18px;transition:transform .2s;}
+.cl-service-link:hover .material-symbols-outlined{transform:translateX(4px);}
+
+/* — WHY — */
+.cl-why{padding:80px 0;background:var(--cl-white);}
+.cl-why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.cl-why-left h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:16px;}
+.cl-why-left>p{color:var(--cl-muted);font-size:1rem;line-height:1.7;margin-bottom:32px;}
+.cl-why-items{display:flex;flex-direction:column;gap:28px;}
+.cl-why-item{display:flex;gap:20px;align-items:flex-start;}
+.cl-why-num{width:40px;height:40px;border-radius:50%;background:var(--cl-navy);color:var(--cl-gold);font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.cl-why-item-body h4{font-size:1.05rem;margin-bottom:6px;}
+.cl-why-item-body p{font-size:.9rem;color:var(--cl-muted);line-height:1.6;}
+
+/* — ATTORNEY — */
+.cl-attorney{padding:80px 0;background:var(--cl-light);}
+.cl-attorney-grid{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:center;}
+.cl-attorney-photo{border-radius:20px;overflow:hidden;position:relative;}
+.cl-attorney-photo-placeholder{aspect-ratio:3/4;background:linear-gradient(160deg,#1e3a5f,#0d2040);border-radius:20px;display:flex;align-items:center;justify-content:center;}
+.cl-attorney-photo-placeholder .material-symbols-outlined{font-size:90px;color:rgba(255,255,255,.25);}
+.cl-attorney-tag-wrap{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:calc(100% - 48px);}
+.cl-attorney-tag-card{background:var(--cl-white);border-radius:12px;padding:14px 20px;box-shadow:0 8px 32px rgba(0,0,0,.15);text-align:center;}
+.cl-attorney-tag-card strong{display:block;font-size:.95rem;color:var(--cl-navy);font-family:'Playfair Display',serif;}
+.cl-attorney-tag-card span{font-size:.8rem;color:var(--cl-muted);}
+.cl-attorney-content h2{font-size:clamp(1.7rem,2.8vw,2.4rem);margin-bottom:8px;}
+.cl-attorney-content .cl-subtitle{font-size:.95rem;color:var(--cl-muted);margin-bottom:24px;}
+.cl-attorney-content>p{font-size:.95rem;color:var(--cl-text);line-height:1.75;margin-bottom:16px;}
+.cl-attorney-quote{border-left:3px solid var(--cl-gold);padding:18px 22px;margin:24px 0;background:rgba(201,168,76,.06);border-radius:0 12px 12px 0;}
+.cl-attorney-quote p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;color:var(--cl-navy);margin:0;line-height:1.5;}
+
+/* — TESTIMONIALS — */
+.cl-testimonials{padding:80px 0;background:var(--cl-navy);}
+.cl-testimonials .cl-section-head h2{color:var(--cl-white);}
+.cl-testimonials .cl-section-head p{color:rgba(255,255,255,.6);}
+.cl-testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.cl-testi-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--cl-radius);padding:32px 28px;transition:background .2s;}
+.cl-testi-card:hover{background:rgba(255,255,255,.08);}
+.cl-testi-stars{display:flex;gap:4px;margin-bottom:18px;}
+.cl-testi-stars .material-symbols-outlined{font-size:18px;color:var(--cl-gold);font-variation-settings:'FILL' 1;}
+.cl-testi-card blockquote{font-size:.92rem;color:rgba(255,255,255,.8);line-height:1.7;font-style:italic;margin-bottom:22px;position:relative;padding-left:20px;}
+.cl-testi-card blockquote::before{content:'\201C';font-family:'Playfair Display',serif;font-size:3rem;color:var(--cl-gold);opacity:.4;position:absolute;top:-12px;left:-4px;line-height:1;}
+.cl-testi-card cite{font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:rgba(255,255,255,.5);font-style:normal;display:flex;align-items:center;gap:8px;}
+.cl-testi-card cite::before{content:'';width:20px;height:2px;background:var(--cl-gold);display:inline-block;}
+
+/* — CTA — */
+.cl-cta{padding:80px 0;background:linear-gradient(135deg,#0d1f3c 0%,#1a2744 100%);position:relative;overflow:hidden;}
+.cl-cta::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04' fill-rule='evenodd'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40z'/%3E%3C/g%3E%3C/svg%3E");}
+.cl-cta-inner{text-align:center;position:relative;z-index:1;max-width:700px;margin:0 auto;}
+.cl-cta-inner h2{font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--cl-white);margin-bottom:16px;}
+.cl-cta-inner>p{font-size:1rem;color:rgba(255,255,255,.7);margin-bottom:36px;line-height:1.7;}
+.cl-cta-trust-row{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:36px;}
+.cl-cta-trust-item{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.8);font-size:.88rem;}
+.cl-cta-trust-item .material-symbols-outlined{font-size:18px;color:var(--cl-gold);font-variation-settings:'FILL' 1;}
+.cl-cta-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:20px;}
+.cl-cta-note{font-size:.82rem;color:rgba(255,255,255,.45);}
+
+/* — LOCATIONS — */
+.cl-locations{padding:70px 0;background:var(--cl-light);}
+.cl-locations-head{text-align:center;margin-bottom:36px;}
+.cl-locations-head h2{font-size:clamp(1.6rem,2.5vw,2.1rem);margin-bottom:10px;}
+.cl-locations-head p{color:var(--cl-muted);font-size:.95rem;}
+.cl-location-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+.cl-location-pill{display:flex;align-items:center;gap:6px;background:var(--cl-white);border:1.5px solid rgba(15,23,42,.12);color:var(--cl-navy);padding:10px 20px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;transition:all .2s;cursor:pointer;text-decoration:none;}
+.cl-location-pill:hover{border-color:var(--cl-gold);color:var(--cl-gold);background:rgba(201,168,76,.06);}
+.cl-location-pill .material-symbols-outlined{font-size:16px;color:var(--cl-gold);}
+
+/* =========================
+   RESPONSIVE — MOBILE FIRST
+   ========================= */
+
+/* Tablet */
+@media(max-width:960px){
+  .cl-hero-grid{grid-template-columns:1fr;gap:40px;text-align:center;}
+  .cl-hero-sub{margin-left:auto;margin-right:auto;}
+  .cl-hero-actions{justify-content:center;}
+  .cl-hero-trust{justify-content:center;}
+  .cl-hero-visual{max-width:400px;margin:0 auto;}
+  .cl-hero-badge-wrap{bottom:-12px;left:-8px;}
+  .cl-services-grid{grid-template-columns:1fr 1fr;gap:20px;}
+  .cl-why-grid{grid-template-columns:1fr;gap:40px;text-align:center;}
+  .cl-why-left .cl-btn-outline{margin-bottom:12px;}
+  .cl-attorney-grid{grid-template-columns:1fr;gap:40px;}
+  .cl-attorney-photo{max-width:340px;margin:0 auto;}
+  .cl-testi-grid{grid-template-columns:1fr;gap:18px;}
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .cl-hero{padding:60px 0 60px;}
+  .cl-hero-h1{font-size:1.8rem;}
+  .cl-hero-sub{font-size:.95rem;}
+  .cl-hero-actions{flex-direction:column;align-items:center;}
+  .cl-btn-gold,.cl-btn-outline,.cl-btn-outline-white{width:100%;justify-content:center;text-align:center;}
+  .cl-hero-trust{flex-direction:column;align-items:center;gap:8px;}
+  .cl-hero-visual{max-width:300px;}
+  .cl-hero-badge-wrap{position:relative;bottom:auto;left:auto;flex-direction:row;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+  .cl-services{padding:60px 0;}
+  .cl-services-grid{grid-template-columns:1fr;gap:16px;}
+  .cl-service-card{padding:24px 20px;}
+  .cl-why{padding:60px 0;}
+  .cl-why-grid{gap:28px;}
+  .cl-why-item{flex-direction:column;align-items:center;text-align:center;gap:12px;}
+  .cl-attorney{padding:60px 0;}
+  .cl-attorney-photo{max-width:280px;}
+  .cl-attorney-content{text-align:center;}
+  .cl-attorney-quote{text-align:left;}
+  .cl-attorney-content .cl-btn-gold{width:100%;justify-content:center;}
+  .cl-testimonials{padding:60px 0;}
+  .cl-testi-card{padding:24px 20px;}
+  .cl-cta{padding:60px 0;}
+  .cl-cta-trust-row{flex-direction:column;align-items:center;gap:12px;}
+  .cl-cta-actions{flex-direction:column;align-items:center;}
+  .cl-locations{padding:50px 0;}
+  .cl-location-pills{gap:8px;}
+  .cl-location-pill{padding:8px 14px;font-size:.82rem;}
+  .cl-marquee-item{padding:0 24px;}
+}
+</style>
+</head>
+<body>
+<div class="cl-wrap">
+
+<!-- ============ SECTION 1: HERO ============ -->
+<section class="cl-hero">
+  <div class="cl-container">
+    <div class="cl-hero-grid">
+      <div class="cl-hero-content">
+        <div class="cl-hero-tag">
+          <span class="material-symbols-outlined">verified</span>
+          Northern Ohio's Boutique Law Firm
+        </div>
+        <h1 class="cl-hero-h1">Your Business.<br>Your Family.<br><span class="cl-gold">Your Legacy —</span><br>Protected.</h1>
+        <p class="cl-hero-sub">Legal strategy built for Northern Ohio business owners, entrepreneurs, and families who want more than paperwork — they want a plan that works.</p>
+        <div class="cl-hero-actions">
+          <a href="/schedule-consultation" class="cl-btn-gold">
+            Schedule Your Free Consultation
+            <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
+          </a>
+          <a href="/services-we-offer/" class="cl-btn-outline-white">Explore Services</a>
+        </div>
+        <div class="cl-hero-trust">
+          <div class="cl-trust-pill">
+            <span class="material-symbols-outlined">star</span>
+            <span>5.0 Google Rating</span>
+          </div>
+          <div class="cl-trust-pill">
+            <span class="material-symbols-outlined">gavel</span>
+            <span>Ohio Licensed</span>
+          </div>
+          <div class="cl-trust-pill">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <span>Same-Week Available</span>
+          </div>
+        </div>
+      </div>
+      <div class="cl-hero-visual">
+        <div class="cl-hero-photo-wrap">
+          <img src="hero_image.jpg" alt="Costaras Law — Ohio's #1 Legacy Law Firm" class="cl-hero-photo-img"/>
+          <div class="cl-hero-photo-overlay"></div>
+        </div>
+        <div class="cl-hero-badge-wrap">
+          <div class="cl-hero-badge">
+            <span class="material-symbols-outlined">workspace_premium</span>
+            <div class="cl-hero-badge-text">
+              <strong>Flat-Fee Pricing</strong>
+              <span>No surprise bills</span>
+            </div>
+          </div>
+          <div class="cl-hero-badge">
+            <span class="material-symbols-outlined">location_on</span>
+            <div class="cl-hero-badge-text">
+              <strong>Serving All of Ohio</strong>
+              <span>Cleveland · Akron · Columbus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: TRUST BAR ============ -->
+<div class="cl-trust-bar">
+  <div class="cl-marquee-track">
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">star</span><span>5-Star Google Reviews</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">gavel</span><span>Ohio Licensed Attorneys</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">receipt_long</span><span>Flat-Fee Pricing — No Surprises</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">groups</span><span>Serving Business Owners Since 2005</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">location_on</span><span>Cleveland · Akron · Columbus · Lakewood · Parma</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">calendar_month</span><span>Same-Week Consultations Available</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">shield</span><span>Estate Planning · Business Law · Contracts</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">star</span><span>5-Star Google Reviews</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">gavel</span><span>Ohio Licensed Attorneys</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">receipt_long</span><span>Flat-Fee Pricing — No Surprises</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">groups</span><span>Serving Business Owners Since 2005</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">location_on</span><span>Cleveland · Akron · Columbus · Lakewood · Parma</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">calendar_month</span><span>Same-Week Consultations Available</span></div>
+    <div class="cl-marquee-item"><span class="material-symbols-outlined">shield</span><span>Estate Planning · Business Law · Contracts</span></div>
+  </div>
+</div>
+
+<!-- ============ SECTION 3: SERVICES ============ -->
+<section class="cl-services">
+  <div class="cl-container">
+    <div class="cl-section-head">
+      <span class="cl-section-label">What We Do</span>
+      <h2>What Brings Most Clients Here</h2>
+      <p>Three areas where having the right legal strategy changes everything.</p>
+    </div>
+    <div class="cl-services-grid">
+      <div class="cl-service-card">
+        <div class="cl-icon-circle">
+          <span class="material-symbols-outlined">shield</span>
+        </div>
+        <h3>Estate Planning</h3>
+        <p>Wills, trusts, powers of attorney — structured to protect your family and preserve your legacy without the paperwork overwhelm. Get a clear plan, not just documents.</p>
+        <a href="/estateplanning/" class="cl-service-link">
+          Explore Estate Planning
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
+      <div class="cl-service-card">
+        <div class="cl-icon-circle">
+          <span class="material-symbols-outlined">business_center</span>
+        </div>
+        <h3>Business Law</h3>
+        <p>From LLC formation to contract negotiation and business acquisitions — counsel that moves at the speed of your business. Build it right from day one.</p>
+        <a href="/business-formation/" class="cl-service-link">
+          Explore Business Law
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
+      <div class="cl-service-card">
+        <div class="cl-icon-circle">
+          <span class="material-symbols-outlined">description</span>
+        </div>
+        <h3>Contract Review</h3>
+        <p>Before you sign anything, know exactly what you're agreeing to. Fast, practical contract review that protects your position — typically delivered within 48 hours.</p>
+        <a href="/business-contracts/" class="cl-service-link">
+          Get a Contract Reviewed
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: WHY ============ -->
+<section class="cl-why">
+  <div class="cl-container">
+    <div class="cl-why-grid">
+      <div class="cl-why-left">
+        <span class="cl-section-label">Why Costaras Law</span>
+        <h2>A <span class="cl-script">Different</span> Kind<br>of Law Firm</h2>
+        <p>Most firms hand you documents and send you on your way. The goal here is different — practical strategy, clear communication, and counsel that actually moves things forward.</p>
+        <a href="/about/" class="cl-btn-outline">Learn About the Firm</a>
+      </div>
+      <div class="cl-why-items">
+        <div class="cl-why-item">
+          <div class="cl-why-num">01</div>
+          <div class="cl-why-item-body">
+            <h4>Proactive, Not Reactive</h4>
+            <p>Most attorneys show up when things go wrong. The goal here is to make sure they never do — with planning that anticipates problems before they cost you.</p>
+          </div>
+        </div>
+        <div class="cl-why-item">
+          <div class="cl-why-num">02</div>
+          <div class="cl-why-item-body">
+            <h4>Flat-Fee, No Surprises</h4>
+            <p>No billable hour guessing games. Transparent, flat-fee pricing and direct access to your attorney from start to finish.</p>
+          </div>
+        </div>
+        <div class="cl-why-item">
+          <div class="cl-why-num">03</div>
+          <div class="cl-why-item-body">
+            <h4>Business-Minded Counsel</h4>
+            <p>Legal advice that speaks your language — focused on outcomes, leverage, and decisions that move your business and family forward.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: ATTORNEY ============ -->
+<section class="cl-attorney">
+  <div class="cl-container">
+    <div class="cl-attorney-grid">
+      <div class="cl-attorney-photo" style="position:relative;">
+        <div class="cl-attorney-photo-placeholder">
+          <span class="material-symbols-outlined">person</span>
+        </div>
+        <div class="cl-attorney-tag-wrap">
+          <div class="cl-attorney-tag-card">
+            <strong>Nicholas Costaras, Esq.</strong>
+            <span>Founder &amp; Managing Attorney</span>
+          </div>
+        </div>
+      </div>
+      <div class="cl-attorney-content">
+        <span class="cl-section-label">Meet Your Attorney</span>
+        <h2>Built for Clients Who Take Their Future <span class="cl-script">Seriously</span></h2>
+        <p class="cl-subtitle">Licensed Ohio Attorney · Estate Planning · Business Law · Contracts</p>
+        <p>Nicholas Costaras, Esq. founded Costaras Law with one purpose: to give business owners and families in Northern Ohio access to strategic legal counsel — not just paperwork.</p>
+        <p>A direct, practical attorney who cuts through legal complexity and delivers clear guidance. Whether structuring a business, protecting an estate, or reviewing a contract before signing, the focus is always on what matters most: getting it done right.</p>
+        <div class="cl-attorney-quote">
+          <p>"Clients don't come here to get buried in documents. They come here to get things done — correctly, completely, and with confidence."</p>
+        </div>
+        <a href="/schedule-consultation" class="cl-btn-gold">Book a Call with Nicholas <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6: TESTIMONIALS ============ -->
+<section class="cl-testimonials">
+  <div class="cl-container">
+    <div class="cl-section-head">
+      <span class="cl-section-label">Client Reviews</span>
+      <h2>What Clients <span class="cl-script" style="color:var(--cl-gold)">Are Saying</span></h2>
+      <p>Hear directly from clients across Northeast Ohio.</p>
+    </div>
+    <div class="cl-testi-grid">
+      <div class="cl-testi-card">
+        <div class="cl-testi-stars">
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+        </div>
+        <blockquote>"Attorney Nicholas Costaras prepared my Will and Estate Planning documents. He made the process simple, easy, and straightforward. If you need to get your estate plan in order, you'll love having him on your side."</blockquote>
+        <cite>Google Review — Estate Planning Client</cite>
+      </div>
+      <div class="cl-testi-card">
+        <div class="cl-testi-stars">
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+        </div>
+        <blockquote>"He explained the difference between a Revocable Living Trust and a Last Will and Testament clearly. Thanks to his guidance, I now have everything in order. I highly recommend Costaras Law!"</blockquote>
+        <cite>Google Review — Trust Planning Client</cite>
+      </div>
+      <div class="cl-testi-card">
+        <div class="cl-testi-stars">
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+          <span class="material-symbols-outlined">star</span>
+        </div>
+        <blockquote>"Patient, highly knowledgeable, and an expert at what he does. He helped me prepare my documents quickly and efficiently. He is a rare gem in the world of law. Anticipate exceptional service."</blockquote>
+        <cite>Google Review — Business Law Client</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 7: CTA ============ -->
+<section class="cl-cta">
+  <div class="cl-container">
+    <div class="cl-cta-inner">
+      <span class="cl-section-label">Free Consultation</span>
+      <h2>Ready to Build a Legal Strategy That <span class="cl-script" style="color:var(--cl-gold)">Works?</span></h2>
+      <p>A free consultation isn't a sales call — it's 20 minutes to understand your situation and find the clearest next step. No pressure. No jargon. Just a straightforward conversation.</p>
+      <div class="cl-cta-trust-row">
+        <div class="cl-cta-trust-item">
+          <span class="material-symbols-outlined">check_circle</span>
+          Free and no obligation
+        </div>
+        <div class="cl-cta-trust-item">
+          <span class="material-symbols-outlined">check_circle</span>
+          Available same week
+        </div>
+        <div class="cl-cta-trust-item">
+          <span class="material-symbols-outlined">check_circle</span>
+          Flat-fee quote upfront
+        </div>
+      </div>
+      <div class="cl-cta-actions">
+        <a href="/schedule-consultation" class="cl-btn-gold" style="font-size:1rem;padding:16px 36px;">
+          Schedule My Free Consultation
+          <span class="material-symbols-outlined" style="font-size:20px">calendar_month</span>
+        </a>
+        <a href="tel:4406556200" class="cl-btn-outline-white">
+          <span class="material-symbols-outlined" style="font-size:18px">phone</span>
+          (440) 655-6200
+        </a>
+      </div>
+      <p class="cl-cta-note">No obligation. No pressure. Just a conversation about what comes next.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 8: LOCATIONS ============ -->
+<section class="cl-locations">
+  <div class="cl-container">
+    <div class="cl-locations-head">
+      <span class="cl-section-label">Where We Serve</span>
+      <h2>Serving All of Northern Ohio</h2>
+      <p>Headquartered in Greater Cleveland — advising clients across Cuyahoga, Lorain, Medina, Summit, Portage, Geauga, and Lake counties.</p>
+    </div>
+    <div class="cl-location-pills">
+      <a href="/estate-planning-business-legal-services-akron/" class="cl-location-pill"><span class="material-symbols-outlined">location_on</span> Akron</a>
+      <a href="/estateplanning/" class="cl-location-pill"><span class="material-symbols-outlined">location_on</span> Cleveland</a>
+      <a href="/estate-planning-attorney-columbus-oh/" class="cl-location-pill"><span class="material-symbols-outlined">location_on</span> Columbus</a>
+      <a href="/estate-planning-business-legal-services-lakewood/" class="cl-location-pill"><span class="material-symbols-outlined">location_on</span> Lakewood</a>
+      <a href="/estate-planning-business-legal-services-parma/" class="cl-location-pill"><span class="material-symbols-outlined">location_on</span> Parma</a>
+      <span class="cl-location-pill"><span class="material-symbols-outlined">location_on</span> Cuyahoga County</span>
+      <span class="cl-location-pill"><span class="material-symbols-outlined">location_on</span> Summit County</span>
+      <span class="cl-location-pill"><span class="material-symbols-outlined">location_on</span> Lorain County</span>
+      <span class="cl-location-pill"><span class="material-symbols-outlined">location_on</span> Medina County</span>
+      <span class="cl-location-pill"><span class="material-symbols-outlined">location_on</span> Lake County</span>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.cl-wrap -->
+
+<script>
+// Scroll reveal animation
+(function(){
+  var items=document.querySelectorAll('.cl-service-card,.cl-why-item,.cl-testi-card,.cl-attorney-grid,.cl-hero-visual');
+  if(!items.length) return;
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}
+    });
+  },{threshold:0.1});
+  items.forEach(function(el){
+    el.style.opacity='0';
+    el.style.transform='translateY(24px)';
+    el.style.transition='opacity .5s ease,transform .5s ease';
+    obs.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Living Trust Checklist — Costaras Law</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ─── PRINT + PAGE SETUP ─────────────────────────────────────────────── */
+    @page {
+      size: letter;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy:   #0D1B3E;
+      --navy2:  #122050;
+      --gold:   #B8973B;
+      --gold2:  #D4AF5A;
+      --cream:  #F9F6F0;
+      --light:  #FFFFFF;
+      --slate:  #F2F4F8;
+      --text:   #1A1D26;
+      --muted:  #5A5E6B;
+      --border: #D6D9E2;
+      --check-bg: #EFF7F0;
+      --check-border: #4A9B6A;
+    }
+
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background: white;
+      color: var(--text);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ─── PAGE WRAPPER ───────────────────────────────────────────────────── */
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0 auto;
+      background: white;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+    }
+
+    /* ─── COVER PAGE ─────────────────────────────────────────────────────── */
+    .cover {
+      background: var(--navy);
+      width: 100%;
+      min-height: 11in;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-accent-top {
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 50%, var(--gold) 100%);
+    }
+
+    .cover-geometric {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,151,59,0.12) 0%, rgba(184,151,59,0.04) 60%, transparent 100%);
+      transform: translate(30%, -30%);
+    }
+
+    .cover-geometric-2 {
+      position: absolute;
+      bottom: 60px;
+      left: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,151,59,0.08) 0%, transparent 70%);
+    }
+
+    .cover-lines {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: 220px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(184,151,59,0.3));
+    }
+
+    .cover-lines::before {
+      content: '';
+      position: absolute;
+      top: -16px;
+      right: 0;
+      width: 160px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184,151,59,0.15));
+    }
+
+    .cover-lines::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      right: 0;
+      width: 100px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184,151,59,0.15));
+    }
+
+    .cover-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+      padding: 0.8in 0.9in 0.7in;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-logo {
+      margin-bottom: 0.6in;
+    }
+
+    .cover-logo img {
+      height: 54px;
+      filter: brightness(0) invert(1);
+      opacity: 0.95;
+    }
+
+    .cover-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin-bottom: 18px;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .cover-title span {
+      color: var(--gold2);
+    }
+
+    .cover-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 36px;
+      font-style: italic;
+    }
+
+    .cover-divider {
+      width: 64px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      border-radius: 2px;
+      margin-bottom: 32px;
+    }
+
+    .cover-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.72);
+      max-width: 480px;
+      font-weight: 300;
+    }
+
+    .cover-cta-block {
+      margin-top: 0.55in;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .cover-cta-badge {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 2px;
+    }
+
+    .cover-contact {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .cover-contact strong {
+      color: rgba(255,255,255,0.8);
+      font-weight: 500;
+    }
+
+    .cover-footer {
+      padding: 22px 0.9in;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-footer-text {
+      font-size: 10px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.5px;
+    }
+
+    .cover-accent-bottom {
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 50%, var(--gold) 100%);
+    }
+
+    /* ─── INTERIOR PAGES ─────────────────────────────────────────────────── */
+    .interior {
+      background: white;
+      min-height: 11in;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Page header strip */
+    .page-header {
+      background: var(--navy);
+      padding: 18px 0.75in;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .page-header-logo img {
+      height: 28px;
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+
+    .page-header-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold2);
+    }
+
+    /* Gold accent bar under header */
+    .page-header-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 50%, transparent 100%);
+    }
+
+    /* Page body */
+    .page-body {
+      flex: 1;
+      padding: 0.45in 0.75in 0.35in;
+    }
+
+    /* Section intro */
+    .intro-block {
+      margin-bottom: 30px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .intro-eyebrow {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .intro-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .intro-text {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    /* Section heading within page */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      margin-top: 26px;
+    }
+
+    .section-label:first-child {
+      margin-top: 0;
+    }
+
+    .section-label-icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-label-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--gold2);
+    }
+
+    .section-label-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* Checklist items */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--slate);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border);
+      border-radius: 6px;
+      padding: 13px 15px;
+      transition: border-color 0.2s;
+    }
+
+    .check-item.gold-accent {
+      border-left-color: var(--gold);
+      background: #FEFBF3;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: white;
+    }
+
+    .check-item.gold-accent .check-box {
+      border-color: var(--gold);
+    }
+
+    .check-content {
+      flex: 1;
+    }
+
+    .check-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 3px;
+      line-height: 1.4;
+    }
+
+    .check-desc {
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+
+    .callout-navy {
+      background: var(--navy);
+      border-left: 4px solid var(--gold);
+    }
+
+    .callout-navy .callout-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin-bottom: 8px;
+    }
+
+    .callout-navy .callout-text {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .callout-gold {
+      background: linear-gradient(135deg, #FEF9EE, #FDF5E0);
+      border: 1px solid rgba(184,151,59,0.25);
+      border-left: 4px solid var(--gold);
+    }
+
+    .callout-gold .callout-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .callout-gold .callout-text {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    /* Two-column grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .col-card {
+      background: var(--slate);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    .col-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .col-card-title::before {
+      content: '';
+      width: 3px;
+      height: 14px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .col-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .col-card ul li {
+      font-size: 11.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .col-card ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 10px;
+    }
+
+    /* Warning / alert block */
+    .alert-block {
+      background: #FFF8F8;
+      border: 1px solid #F5C6C6;
+      border-left: 4px solid #C0392B;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .alert-block .alert-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #C0392B;
+      margin-bottom: 6px;
+    }
+
+    .alert-block .alert-text {
+      font-size: 12px;
+      line-height: 1.65;
+      color: #4A1A1A;
+    }
+
+    /* Numbered step */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-content {
+      flex: 1;
+      padding-top: 3px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .step-text {
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Page footer */
+    .page-footer {
+      padding: 14px 0.75in;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--slate);
+    }
+
+    .page-footer .footer-firm {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+    }
+
+    .page-footer .footer-tagline {
+      font-size: 9.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .page-footer .footer-pg {
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    /* ─── LAST PAGE / CTA ────────────────────────────────────────────────── */
+    .cta-page {
+      background: var(--navy);
+      min-height: 11in;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cta-accent {
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2), var(--gold));
+    }
+
+    .cta-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8in 1in;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-geo {
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,151,59,0.1) 0%, transparent 70%);
+    }
+
+    .cta-geo-2 {
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,151,59,0.08) 0%, transparent 70%);
+    }
+
+    .cta-logo {
+      margin-bottom: 35px;
+    }
+
+    .cta-logo img {
+      height: 48px;
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+
+    .cta-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .cta-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .cta-divider {
+      width: 50px;
+      height: 2px;
+      background: var(--gold2);
+      margin: 0 auto 24px;
+    }
+
+    .cta-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      max-width: 520px;
+      margin-bottom: 42px;
+    }
+
+    .cta-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 44px;
+    }
+
+    .cta-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-top: 2px solid var(--gold);
+      border-radius: 8px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .cta-card-icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .cta-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .cta-card-text {
+      font-size: 10.5px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    .cta-button-block {
+      text-align: center;
+    }
+
+    .cta-url {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 14px 36px;
+      border-radius: 3px;
+      text-decoration: none;
+      margin-bottom: 16px;
+    }
+
+    .cta-phone {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .cta-phone strong {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .cta-footer {
+      padding: 18px 1in;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cta-footer-text {
+      font-size: 9.5px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ─── UTILITY ─────────────────────────────────────────────── */
+    .spacer-sm { height: 12px; }
+    .spacer-md { height: 22px; }
+
+    .divider-thin {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+
+    .tag-navy {
+      background: var(--navy);
+      color: var(--gold2);
+    }
+
+    .tag-gold {
+      background: rgba(184,151,59,0.12);
+      color: var(--gold);
+      border: 1px solid rgba(184,151,59,0.25);
+    }
+
+    @media print {
+      .page {
+        page-break-after: always;
+      }
+      .page:last-child {
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — COVER
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-accent-top"></div>
+    <div class="cover-geometric"></div>
+    <div class="cover-geometric-2"></div>
+    <div class="cover-lines"></div>
+
+    <div class="cover-content">
+      <div class="cover-logo">
+        <img src="https://assets.cdn.filesafe.space/7ddkjb0m1qKwq9PPcv33/media/68c4ce722ed9a51872aa9465.png" alt="Costaras Law Logo">
+      </div>
+
+      <div class="cover-eyebrow">Estate Planning Resource</div>
+
+      <h1 class="cover-title">The Living<br><span>Trust</span> Checklist</h1>
+      <p class="cover-subtitle">A Practical Guide to Protecting What You've Built</p>
+
+      <div class="cover-divider"></div>
+
+      <p class="cover-desc">
+        A living trust is one of the most effective tools for protecting your assets, avoiding probate, and ensuring your wishes are carried out — but only if it's set up and maintained correctly. Use this checklist to evaluate where you stand and identify what needs to be addressed.
+      </p>
+
+      <div class="cover-cta-block">
+        <div class="cover-cta-badge">Free Consultation Available</div>
+        <div class="cover-contact">
+          <strong>Costaras Law</strong><br>
+          costaraslaw.com
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span class="cover-footer-text">© Costaras Law — All rights reserved. This document is for informational purposes only and does not constitute legal advice.</span>
+      <span class="cover-footer-text">costaraslaw.com</span>
+    </div>
+    <div class="cover-accent-bottom"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — WHY A LIVING TRUST + FOUNDATION
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="interior">
+    <div class="page-header">
+      <div class="page-header-logo">
+        <img src="https://assets.cdn.filesafe.space/7ddkjb0m1qKwq9PPcv33/media/68c4ce722ed9a51872aa9465.png" alt="Costaras Law">
+      </div>
+      <div class="page-header-title">The Living Trust Checklist</div>
+    </div>
+    <div class="page-header-bar"></div>
+
+    <div class="page-body">
+      <div class="intro-block">
+        <div class="intro-eyebrow">Why This Matters</div>
+        <h2 class="intro-heading">What a Living Trust Actually Does</h2>
+        <p class="intro-text">
+          A properly structured living trust keeps your estate out of probate, protects your privacy, and gives you control over how your assets are distributed — both during your lifetime and after. Most people don't realize their trust has critical gaps until it's too late to fix them.
+        </p>
+      </div>
+
+      <div class="callout callout-navy">
+        <div class="callout-title">⚠ The Most Common Problem</div>
+        <div class="callout-text">
+          A living trust that has never been funded is legally worthless. Having a signed trust document does not automatically transfer your assets into it. Each asset must be formally retitled or designated to your trust — or it will go through probate anyway.
+        </div>
+      </div>
+
+      <div class="spacer-md"></div>
+
+      <div class="section-label">
+        <div class="section-label-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+        </div>
+        <div class="section-label-text">Section 1 — Foundation: Is Your Trust Properly Set Up?</div>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item gold-accent">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">The trust has been signed and notarized correctly</div>
+            <div class="check-desc">A living trust must be executed with the proper legal formalities — including signatures, notarization, and in some states, witness requirements. Errors here invalidate the document entirely.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">A successor trustee is clearly named</div>
+            <div class="check-desc">If you become incapacitated or pass away, your successor trustee steps in to manage and distribute assets without court involvement. This appointment must be specific, clear, and legally valid.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">A backup (contingent) successor trustee is also named</div>
+            <div class="check-desc">If your primary successor can't serve, there must be a contingent trustee ready to step in. Without a backup, the court may need to appoint one — which defeats the purpose of the trust.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Beneficiaries are clearly identified with full legal names</div>
+            <div class="check-desc">Vague or informal descriptions ("my children," "my partner") create ambiguity and potential legal disputes. Every beneficiary should be named in full, with relationship noted.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Contingent beneficiaries are also named</div>
+            <div class="check-desc">What happens if your primary beneficiary predeceases you? A trust without contingent beneficiaries sends assets through intestate succession — a process your trust was designed to avoid.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-gold">
+        <div class="callout-title">Practical Note</div>
+        <div class="callout-text">If your trust was created more than three years ago and has not been reviewed, it likely needs to be updated. Laws change, relationships change, and asset values change. A trust that was correct in 2020 may already have gaps.</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span class="footer-firm">Costaras Law</span>
+      <span class="footer-tagline">Protect what you've built.</span>
+      <span class="footer-pg">2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 3 — FUNDING THE TRUST
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="interior">
+    <div class="page-header">
+      <div class="page-header-logo">
+        <img src="https://assets.cdn.filesafe.space/7ddkjb0m1qKwq9PPcv33/media/68c4ce722ed9a51872aa9465.png" alt="Costaras Law">
+      </div>
+      <div class="page-header-title">The Living Trust Checklist</div>
+    </div>
+    <div class="page-header-bar"></div>
+
+    <div class="page-body">
+
+      <div class="section-label">
+        <div class="section-label-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1H7.1c.12 2.19 1.76 3.42 3.7 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <div class="section-label-text">Section 2 — Funding: Are Your Assets Actually in the Trust?</div>
+      </div>
+
+      <p style="font-size:12.5px; line-height:1.7; color:var(--muted); margin-bottom:16px;">
+        This is where most living trusts fail. A trust document alone does nothing. Every asset must be formally transferred into the trust — a process called "funding." Without it, your estate still goes through probate.
+      </p>
+
+      <div class="checklist">
+        <div class="check-item gold-accent">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Real estate has been retitled into the trust</div>
+            <div class="check-desc">This requires a new deed signed in your capacity as trustee. Simply referencing the property in the trust document is not sufficient — the deed on file with the county recorder must reflect the trust as owner.</div>
+          </div>
+        </div>
+
+        <div class="check-item gold-accent">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Bank accounts and brokerage accounts are retitled or have POD/TOD designations</div>
+            <div class="check-desc">Financial accounts should either be retitled in the trust's name or have a payable-on-death (POD) or transfer-on-death (TOD) designation naming the trust as beneficiary. Each institution has its own process.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Business interests (LLC, corporation, partnership) are assigned to the trust</div>
+            <div class="check-desc">Ownership of a business entity requires a formal assignment of interest or amended operating agreement. Check your operating agreement first — some restrict or require consent for transfers to a trust.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Investment accounts reflect the trust as account holder</div>
+            <div class="check-desc">Most brokerage firms require specific documentation to retitle accounts. Work directly with your financial advisor and custodian — don't assume.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Vehicles, watercraft, and other titled property have been addressed</div>
+            <div class="check-desc">Depending on your state and the value of the asset, retitling these items into a trust may or may not be advisable. An attorney can advise on whether individual items should be held in trust or handled through other mechanisms.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Life insurance policies name the trust as beneficiary (where appropriate)</div>
+            <div class="check-desc">If minors or beneficiaries with special needs are involved, life insurance should pay to a trust rather than directly to the individual. A direct payment to a minor goes into a court-controlled guardianship account.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-block">
+        <div class="alert-label">Critical Gap</div>
+        <div class="alert-text">Assets acquired after the trust is created — a new rental property, inherited funds, a new brokerage account — are not automatically included. Every new asset must be funded into the trust separately. This is one of the most commonly overlooked trust problems.</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span class="footer-firm">Costaras Law</span>
+      <span class="footer-tagline">Protect what you've built.</span>
+      <span class="footer-pg">3</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 4 — HEALTHCARE + POWERS OF ATTORNEY
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="interior">
+    <div class="page-header">
+      <div class="page-header-logo">
+        <img src="https://assets.cdn.filesafe.space/7ddkjb0m1qKwq9PPcv33/media/68c4ce722ed9a51872aa9465.png" alt="Costaras Law">
+      </div>
+      <div class="page-header-title">The Living Trust Checklist</div>
+    </div>
+    <div class="page-header-bar"></div>
+
+    <div class="page-body">
+
+      <div class="section-label">
+        <div class="section-label-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <div class="section-label-text">Section 3 — Supporting Documents: The Full Estate Plan</div>
+      </div>
+
+      <p style="font-size:12.5px; line-height:1.7; color:var(--muted); margin-bottom:16px;">
+        A living trust is not a complete estate plan on its own. The following documents must exist alongside it to address incapacity, minor children, and assets that fall outside the trust.
+      </p>
+
+      <div class="two-col">
+        <div class="col-card">
+          <div class="col-card-title">Financial Power of Attorney</div>
+          <ul>
+            <li>Designates who manages your finances if incapacitated</li>
+            <li>Should be durable (survives incapacity)</li>
+            <li>Avoids court-controlled guardianship proceedings</li>
+            <li>Must be current — older documents may not be honored</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <div class="col-card-title">Healthcare Power of Attorney</div>
+          <ul>
+            <li>Names who makes medical decisions on your behalf</li>
+            <li>Separate from your financial agent in many states</li>
+            <li>Must comply with your state's specific requirements</li>
+            <li>Hospital staff need to be able to locate and act on it quickly</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="checklist" style="margin-top:14px;">
+        <div class="check-item gold-accent">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">A pour-over will is in place</div>
+            <div class="check-desc">A pour-over will acts as a safety net — it captures any assets that were not formally transfered into the trust before death and directs them into the trust through the probate process. This is a critical companion document.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">An advance healthcare directive / living will is in place</div>
+            <div class="check-desc">This document specifies your wishes for end-of-life medical care — including life support, resuscitation, and artificial nutrition. Without it, these decisions fall to family members who may disagree or be unprepared.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">A guardian has been designated for minor children (if applicable)</div>
+            <div class="check-desc">If you have children under 18, a will must name a guardian in case both parents are unable to care for them. A trust alone does not accomplish this — guardianship must be handled in a will.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">HIPAA authorization forms are signed</div>
+            <div class="check-desc">Your healthcare agent cannot receive medical information about you unless you've signed a HIPAA release. Without this, hospitals may refuse to share your information even with an authorized person.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-gold">
+        <div class="callout-title">Often Overlooked</div>
+        <div class="callout-text">These supporting documents must be reviewed every 3–5 years or after major life events: marriage, divorce, death of a named party, relocation to a new state, significant change in assets, or a change in your wishes. An outdated document that cannot be located in a crisis is functionally useless.</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span class="footer-firm">Costaras Law</span>
+      <span class="footer-tagline">Protect what you've built.</span>
+      <span class="footer-pg">4</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 5 — BUSINESS OWNERS + UPDATES
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="interior">
+    <div class="page-header">
+      <div class="page-header-logo">
+        <img src="https://assets.cdn.filesafe.space/7ddkjb0m1qKwq9PPcv33/media/68c4ce722ed9a51872aa9465.png" alt="Costaras Law">
+      </div>
+      <div class="page-header-title">The Living Trust Checklist</div>
+    </div>
+    <div class="page-header-bar"></div>
+
+    <div class="page-body">
+
+      <div class="section-label">
+        <div class="section-label-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.86.18-1.3C18 2.57 15.43 0 12.3 0c-1.7 0-3.21.97-4.14 2.5-.19-.06-.38-.12-.58-.18C6.37.97 5.15 0 3.7 0 1.66 0 0 1.66 0 3.7c0 2.04 1.66 3.7 3.7 3.7.44 0 .86-.09 1.23-.25L18 7.33z" fill-opacity=".6"/><path d="M20 8H4c-1.11 0-2 .89-2 2v10c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V10c0-1.11-.89-2-2-2zm-5 4h-2v2h2v2h-2v2h-2v-2H9v-2h2v-2H9v-2h2V8h2v2h2v2z"/></svg>
+        </div>
+        <div class="section-label-text">Section 4 — Business Owners: Additional Considerations</div>
+      </div>
+
+      <p style="font-size:12.5px; line-height:1.7; color:var(--muted); margin-bottom:16px;">
+        If you own a business, your estate plan requires additional layers of protection. Business assets rarely transfer automatically — they must be deliberately addressed in both your trust and your operating documents.
+      </p>
+
+      <div class="checklist">
+        <div class="check-item gold-accent">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Business succession plan is in writing</div>
+            <div class="check-desc">Who takes over your business if you die or become incapacitated? Without a clearly documented succession plan, the business may be forced into liquidation, operational chaos, or a contested transition among family members.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Operating agreement or buy-sell agreement addresses death or incapacity</div>
+            <div class="check-desc">Your LLC or corporation's operating agreement should have provisions for what happens to your ownership interest upon death or disability. If it doesn't — or if the document is outdated — this is a significant risk.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Business ownership interest is formally addressed in trust or succession plan</div>
+            <div class="check-desc">Either your business interest is held in trust, covered by a buy-sell agreement funded by life insurance, or both. An unplanned transfer of business ownership is one of the most disruptive events a company can face.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Key employees or partners are aware of the plan (where appropriate)</div>
+            <div class="check-desc">A succession plan that exists only in a document drawer and is unknown to the people it involves is a plan that will fail under pressure. At minimum, trusted partners, your attorney, and your accountant should know its existence.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-thin"></div>
+
+      <div class="section-label">
+        <div class="section-label-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        </div>
+        <div class="section-label-text">Section 5 — Ongoing Maintenance: Keeping the Trust Current</div>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item gold-accent">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">The trust has been reviewed in the last 3–5 years</div>
+            <div class="check-desc">Estate planning laws, tax laws, and your personal circumstances change. A trust that has not been reviewed since its creation is almost certainly not optimized for your current situation.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">The trust reflects all major life events since creation</div>
+            <div class="check-desc">Marriage, divorce, birth of children or grandchildren, death of a named trustee or beneficiary, major asset changes — each of these requires the trust to be reviewed and potentially amended.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">The trust documents are accessible and their location is known by trusted parties</div>
+            <div class="check-desc">The best trust is one that can be found and acted upon quickly. Store originals safely and ensure your successor trustee knows where to locate them. A trust that cannot be found creates immediate legal delays.</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div class="check-content">
+            <div class="check-title">Beneficiary designations on all accounts have been reviewed recently</div>
+            <div class="check-desc">Beneficiary designations on IRAs, 401(k)s, life insurance, and annuities override your trust. An outdated beneficiary designation can effectively undo years of estate planning work.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span class="footer-firm">Costaras Law</span>
+      <span class="footer-tagline">Protect what you've built.</span>
+      <span class="footer-pg">5</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 6 — COMMON MISTAKES + NEXT STEPS
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="interior">
+    <div class="page-header">
+      <div class="page-header-logo">
+        <img src="https://assets.cdn.filesafe.space/7ddkjb0m1qKwq9PPcv33/media/68c4ce722ed9a51872aa9465.png" alt="Costaras Law">
+      </div>
+      <div class="page-header-title">The Living Trust Checklist</div>
+    </div>
+    <div class="page-header-bar"></div>
+
+    <div class="page-body">
+
+      <div class="intro-block">
+        <div class="intro-eyebrow">What to Watch For</div>
+        <h2 class="intro-heading">The 5 Most Common Living Trust Mistakes</h2>
+        <p class="intro-text">
+          Most trust problems don't show up until someone is incapacitated or has already died — at which point they are expensive, time-consuming, and emotionally devastating to correct. Here are the patterns we see most often.
+        </p>
+      </div>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">The Trust Was Never Funded</div>
+            <div class="step-text">The #1 trust failure. A signed trust document with no assets in it accomplishes nothing. Every asset must be formally transferred, account by account, deed by deed. An attorney can help you audit what's in and what's out.</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Beneficiary Designations Were Never Updated to Match</div>
+            <div class="step-text">Retirement accounts and life insurance pass by beneficiary designation — not by your trust or will. An ex-spouse named as beneficiary from 15 years ago will receive those funds regardless of what your trust says. Review these annually.</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">New Assets Were Never Added to the Trust</div>
+            <div class="step-text">A property purchased, an inheritance received, or a new account opened after the trust was created is not automatically included. Each new asset must be deliberately transferred into the trust.</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">The Trust Hasn't Been Reviewed After Major Life Changes</div>
+            <div class="step-text">Divorce, remarriage, death of a named trustee or beneficiary, moving to a new state — any of these may render portions of the trust ineffective, legally invalid, or contrary to your current wishes.</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Supporting Documents Are Missing or Outdated</div>
+            <div class="step-text">A living trust without a pour-over will, financial power of attorney, and healthcare directive is an incomplete estate plan. The gaps in those documents can be just as costly as gaps in the trust itself.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spacer-md"></div>
+
+      <div class="callout callout-navy">
+        <div class="callout-title">What This Means for You</div>
+        <div class="callout-text">
+          If you checked fewer than 80% of the boxes in this checklist — or if you haven't had your estate plan reviewed in the last three years — there are likely gaps in your protection. Those gaps cost families real money, time, and conflict. The right time to fix them is now, not in a crisis.
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span class="footer-firm">Costaras Law</span>
+      <span class="footer-tagline">Protect what you've built.</span>
+      <span class="footer-pg">6</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 7 — CTA / FINAL PAGE
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="cta-page">
+    <div class="cta-accent"></div>
+
+    <div class="cta-body">
+      <div class="cta-geo"></div>
+      <div class="cta-geo-2"></div>
+
+      <div class="cta-logo">
+        <img src="https://assets.cdn.filesafe.space/7ddkjb0m1qKwq9PPcv33/media/68c4ce722ed9a51872aa9465.png" alt="Costaras Law">
+      </div>
+
+      <div class="cta-eyebrow">Ready to Take Action?</div>
+
+      <h2 class="cta-heading">Schedule Your<br>Estate Planning Review</h2>
+
+      <div class="cta-divider"></div>
+
+      <p class="cta-text">
+        A 30-minute consultation with Costaras Law is all it takes to identify gaps in your current plan and understand exactly what needs to be addressed. No pressure. No jargon. Just clarity.
+      </p>
+
+      <div class="cta-cards">
+        <div class="cta-card">
+          <div class="cta-card-icon">🏛️</div>
+          <div class="cta-card-title">Trust Review</div>
+          <div class="cta-card-text">Audit your existing trust for gaps and outdated provisions</div>
+        </div>
+        <div class="cta-card">
+          <div class="cta-card-icon">📋</div>
+          <div class="cta-card-title">Full Estate Plan</div>
+          <div class="cta-card-text">Living trust, pour-over will, powers of attorney, and more</div>
+        </div>
+        <div class="cta-card">
+          <div class="cta-card-icon">🏢</div>
+          <div class="cta-card-title">Business Planning</div>
+          <div class="cta-card-text">Succession planning and business interest protection</div>
+        </div>
+      </div>
+
+      <div class="cta-button-block">
+        <div class="cta-url">costaraslaw.com</div>
+        <br>
+        <div class="cta-phone">Or call us directly: <strong>(440) 596-6020</strong></div>
+      </div>
+    </div>
+
+    <div class="cta-footer">
+      <span class="cta-footer-text">© Costaras Law — This document is for informational purposes only and does not constitute legal advice. Results vary based on individual circumstances.</span>
+      <span class="cta-footer-text">costaraslaw.com</span>
+    </div>
+
+    <div class="cta-accent"></div>
+  </div>
+</div>
+
+</body>
+</html>

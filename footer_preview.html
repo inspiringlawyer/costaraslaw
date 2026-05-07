@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Costaras Law — Footer Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:ital,wght@1,400;1,600&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet"/>
+<style>
+/* ── DESIGN TOKENS ── */
+:root {
+  --cl-navy: #0F172A;
+  --cl-navy-light: #1E293B;
+  --cl-gold: #C9A84C;
+  --cl-gold-light: #E8C96A;
+  --cl-white: #FFFFFF;
+  --cl-light: #F8FAFC;
+  --cl-text: #334155;
+  --cl-muted: #64748B;
+  --cl-radius: 14px;
+  --cl-shadow: 0 4px 24px rgba(15, 23, 42, 0.10);
+}
+
+/* ── BASE ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', 'DM Sans', sans-serif;
+  background: var(--cl-light);
+  color: var(--cl-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.cl-wrap {
+  font-family: 'Inter', 'DM Sans', sans-serif !important;
+  font-size: 16px !important;
+  color: var(--cl-text);
+  line-height: 1.6 !important;
+}
+.cl-wrap *, .cl-wrap *::before, .cl-wrap *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.cl-wrap h1, .cl-wrap h2, .cl-wrap h3, .cl-wrap h4 { font-family: 'Playfair Display', serif !important; color: var(--cl-navy); line-height: 1.2; }
+.cl-wrap a { text-decoration: none; color: inherit; }
+.cl-wrap img { max-width: 100%; display: block; }
+.cl-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* ── BUTTONS ── */
+.cl-btn-gold { display: inline-flex; align-items: center; gap: 8px; background: var(--cl-gold); color: var(--cl-navy); font-family: 'DM Sans', sans-serif !important; font-weight: 600; font-size: 15px !important; padding: 14px 30px !important; border-radius: 50px; border: none; cursor: pointer; transition: background .2s, transform .2s, box-shadow .2s; text-decoration: none !important; }
+.cl-btn-gold:hover { background: var(--cl-gold-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201, 168, 76, .35); }
+
+/* ── PLACEHOLDER CONTENT (simulates page) ── */
+.preview-placeholder {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  text-align: center;
+}
+.preview-placeholder h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--cl-navy);
+  margin-bottom: 12px;
+}
+.preview-placeholder p {
+  color: var(--cl-muted);
+  max-width: 500px;
+  margin: 0 auto;
+}
+</style>
+<link rel="stylesheet" href="footer_css.css"/>
+</head>
+<body>
+
+<!-- Simulated page content above footer -->
+<div class="preview-placeholder">
+  <h2>↓ Footer Preview Below ↓</h2>
+  <p>Scroll down or resize browser to test responsive behavior. This placeholder simulates the page content above the footer.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER — BEGIN
+     ═══════════════════════════════════════════════════════ -->
+<div class="cl-wrap">
+<footer class="cl-footer" id="cl-footer">
+
+  <!-- ── TOP ACCENT LINE ── -->
+  <div class="cl-footer-accent"></div>
+
+  <!-- ── MAIN FOOTER CONTENT ── -->
+  <div class="cl-footer-main">
+    <div class="cl-container">
+      <div class="cl-footer-grid">
+
+        <!-- COL 1 — BRAND -->
+        <div class="cl-footer-col cl-footer-brand">
+          <div class="cl-footer-logo-row">
+            <img src="https://assets.cdn.filesafe.space/7ddkjb0m1qKwq9PPcv33/media/68c4ce722ed9a51872aa9465.png" alt="Costaras Law — Business & Estate Planning Attorneys" class="cl-footer-logo"/>
+          </div>
+          <p class="cl-footer-tagline">Strategic business law counsel, personalized estate planning, and lightning-fast contract reviews for business owners and families across Northern Ohio.</p>
+          <div class="cl-footer-trust-badges">
+            <div class="cl-footer-badge">
+              <span class="material-symbols-outlined">star</span>
+              <span>5.0 Google Rating</span>
+            </div>
+            <div class="cl-footer-badge">
+              <span class="material-symbols-outlined">receipt_long</span>
+              <span>Flat-Fee Pricing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 2 — QUICK LINKS -->
+        <div class="cl-footer-col">
+          <h4 class="cl-footer-heading">Quick Links</h4>
+          <ul class="cl-footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/legal-services/">Legal Services</a></li>
+            <li><a href="/about/">About the Firm</a></li>
+            <li><a href="/who-is-nicholas-costaras/">Meet Nicholas</a></li>
+            <li><a href="/how-were-different/">How It's Different</a></li>
+            <li><a href="/resources/">Resources &amp; Blog</a></li>
+            <li><a href="/legal-glossary/">Legal Glossary</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 3 — PRACTICE AREAS -->
+        <div class="cl-footer-col">
+          <h4 class="cl-footer-heading">Practice Areas</h4>
+          <ul class="cl-footer-links">
+            <li><a href="/estateplanning/">Estate Planning</a></li>
+            <li><a href="/business-formation/">Business Formation</a></li>
+            <li><a href="/business-contracts/">Business Contracts</a></li>
+            <li><a href="/mergers-and-acquisitions/">Mergers &amp; Acquisitions</a></li>
+            <li><a href="/wills/">Wills</a></li>
+            <li><a href="/advanced-trust-planning/">Advanced Trust Planning</a></li>
+            <li><a href="/dynasty-trusts-dapts/">Dynasty Trusts &amp; DAPTs</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 4 — CONTACT & CTA -->
+        <div class="cl-footer-col cl-footer-contact">
+          <h4 class="cl-footer-heading">Get In Touch</h4>
+          <ul class="cl-footer-contact-list">
+            <li>
+              <span class="material-symbols-outlined">phone</span>
+              <a href="tel:+14406130439">(440) 613-0439</a>
+            </li>
+            <li>
+              <span class="material-symbols-outlined">mail</span>
+              <a href="mailto:Nicholas@costaraslaw.com">Nicholas@costaraslaw.com</a>
+            </li>
+            <li>
+              <span class="material-symbols-outlined">location_on</span>
+              <span>Parma, OH — Serving All of Northern Ohio</span>
+            </li>
+          </ul>
+          <a href="/schedule-consultation" class="cl-btn-gold cl-footer-cta">
+            Schedule Free Intro Call
+            <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
+          </a>
+          <!-- Social Icons -->
+          <div class="cl-footer-social">
+            <a href="https://www.linkedin.com/in/nicholascostaras/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="cl-social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/CostarasLaw/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="cl-social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="mailto:Nicholas@costaraslaw.com" aria-label="Email" class="cl-social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
+            <a href="https://share.google/EJbCibr87DvN3BJXs" target="_blank" rel="noopener noreferrer" aria-label="Google Reviews" class="cl-social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            </a>
+            <a href="tel:+14406130439" aria-label="Call us" class="cl-social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /.cl-footer-grid -->
+    </div><!-- /.cl-container -->
+  </div><!-- /.cl-footer-main -->
+
+  <!-- ── LOCATIONS BAR ── -->
+  <div class="cl-footer-locations">
+    <div class="cl-container">
+      <div class="cl-footer-locations-inner">
+        <span class="cl-footer-locations-label">
+          <span class="material-symbols-outlined">location_on</span>
+          Serving:
+        </span>
+        <div class="cl-footer-locations-list">
+          <a href="/estate-planning-business-legal-services-akron/">Akron</a>
+          <span class="cl-footer-loc-dot">·</span>
+          <a href="/estateplanning/">Cleveland</a>
+          <span class="cl-footer-loc-dot">·</span>
+          <a href="/estate-planning-attorney-columbus-oh/">Columbus</a>
+          <span class="cl-footer-loc-dot">·</span>
+          <a href="/estate-planning-business-legal-services-lakewood/">Lakewood</a>
+          <span class="cl-footer-loc-dot">·</span>
+          <a href="/estate-planning-business-legal-services-parma/">Parma</a>
+          <span class="cl-footer-loc-dot">·</span>
+          <span>Cuyahoga County</span>
+          <span class="cl-footer-loc-dot">·</span>
+          <span>Summit County</span>
+          <span class="cl-footer-loc-dot">·</span>
+          <span>Lorain County</span>
+          <span class="cl-footer-loc-dot">·</span>
+          <span>Medina County</span>
+          <span class="cl-footer-loc-dot">·</span>
+          <span>Lake County</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BOTTOM BAR ── -->
+  <div class="cl-footer-bottom">
+    <div class="cl-container">
+      <div class="cl-footer-bottom-inner">
+        <p class="cl-footer-copyright">&copy; 2026 Costaras Law. All rights reserved.</p>
+        <div class="cl-footer-legal-links">
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <span class="cl-footer-legal-sep">|</span>
+          <a href="/disclaimer/">Disclaimer</a>
+          <span class="cl-footer-legal-sep">|</span>
+          <a href="/sitemap_index.xml">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</div>
+
+<!-- ── LOCAL BUSINESS SCHEMA (SEO) ── -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "name": "Costaras Law",
+  "description": "Strategic business law counsel, personalized estate planning, and lightning-fast contract reviews for business owners and families across Northern Ohio.",
+  "url": "https://costaraslaw.com",
+  "telephone": "+1-440-613-0439",
+  "email": "Nicholas@costaraslaw.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Parma",
+    "addressRegion": "OH",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {"@type": "City", "name": "Akron"},
+    {"@type": "City", "name": "Cleveland"},
+    {"@type": "City", "name": "Columbus"},
+    {"@type": "City", "name": "Lakewood"},
+    {"@type": "City", "name": "Parma"}
+  ],
+  "priceRange": "$$",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5.0",
+    "bestRating": "5",
+    "reviewCount": "25"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/nicholascostaras/",
+    "https://www.facebook.com/CostarasLaw/"
+  ]
+}
+</script>
+
+</body>
+</html>

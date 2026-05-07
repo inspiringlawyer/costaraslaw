@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eventbrite Banner Fix</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    background-color: #222;
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .controls {
+    margin-bottom: 20px;
+    background: #333;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .instructions {
+    max-width: 800px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  
+  /* 
+    Eventbrite Ideal Size: 2160 x 1080 (2:1 aspect ratio)
+    Because the original image is 1024x682 (1.5:1), we will place it inside a 2160x1080 container 
+    and fill the extra side space with a matching dark gradient to ensure faces aren't cropped.
+  */
+  .banner-container {
+    width: 2160px;
+    height: 1080px;
+    /* Dark gradient blending with the edges of your image */
+    background: linear-gradient(90deg, #0b132b 0%, #1e2a47 25%, #1e2a47 75%, #0b132b 100%);
+    position: relative;
+    overflow: hidden;
+    /* Scale it down so it fits on your screen while editing, but its true export size is 2160x1080 */
+    transform: scale(0.45);
+    transform-origin: top center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+  }
+
+  .banner-image {
+    position: absolute;
+    /* Center the image and scale it to fit the height of the Eventbrite banner */
+    height: 1080px;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  /* Patch to cover the entire line: "A FREE PERSONAL CONSULTATION With Experts..." */
+  .patch-consultation {
+    position: absolute;
+    width: 1400px; /* wide enough to cover the whole text line */
+    height: 60px;
+    background: #111a2f; /* Approximate background below the ribbon */
+    bottom: 370px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    box-shadow: 0 0 20px 20px #111a2f; 
+    border-radius: 5px;
+  }
+
+  /* Overlay to hide "Have questi?" */
+  .patch-questions {
+    position: absolute;
+    width: 200px;
+    height: 60px;
+    background: #151d32; 
+    bottom: 275px;
+    right: 200px; 
+    z-index: 2;
+    box-shadow: 0 0 15px 15px #151d32; 
+    border-radius: 5px;
+  }
+
+  /* Corrected Text Elements */
+  .corrected-consultation {
+    position: absolute;
+    bottom: 345px; /* Shifted slightly to accommodate two lines comfortably */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    text-align: center;
+    width: 100%;
+  }
+
+  .consultation-main {
+    color: #f7ecd5; /* Off-white / bright gold matching the main text */
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  }
+
+  .consultation-sub {
+    color: #c9af7e; /* Gold color matching the 'With Experts' part */
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-style: italic;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+
+  .corrected-questions {
+    position: absolute;
+    color: #e2cca6;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    z-index: 3;
+    bottom: 275px;
+    right: 200px;
+    line-height: 1.3;
+    text-align: left;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="instructions">
+  <h2>Perfect Eventbrite Sizing & Text Correction</h2>
+  <p>To ensure <strong>zero change to the faces</strong> and to perfectly meet the <strong>2160x1080 Eventbrite dimensions</strong>, I have created this layout frame.</p>
+  <p><strong>Instructions:</strong></p>
+  <ol>
+    <li>Make sure the original image path below points to your image.</li>
+    <li>If the text patches (the dark boxes covering the typos) or the new corrected text are slightly misaligned, you can right-click them, select "Inspect Element", and adjust their <code>bottom</code> and <code>right</code> CSS values.</li>
+    <li>Once aligned perfectly, use a full-page screenshot tool (or change the transform scale to 1.0) to capture the perfect 2:1 banner for uploading!</li>
+  </ol>
+</div>
+
+<div class="controls">
+  <button onclick="document.querySelector('.banner-container').style.transform = 'scale(1)'; this.innerText = 'Now at 100% scale (Scroll to take full screenshot)';">View at 100% Scale for Screenshot</button>
+</div>
+
+<!-- This container is exactly 2160x1080 (Eventbrite 2:1) -->
+<div class="banner-container">
+  
+  <!-- The original image, stretched to height, preserving exact faces -->
+  <!-- We use the absolute path to the uploaded image in your system -->
+  <img src="/Users/kimmy/.gemini/antigravity/brain/6443c6e0-446f-4191-bd86-d8d1d52f72cc/media__1775620929631.jpg" alt="Banner" class="banner-image">
+
+  <!-- Patches to cover typos & old text layout -->
+  <div class="patch-consultation"></div>
+  <div class="patch-questions"></div>
+
+  <!-- Corrected transparent text to lay over the patches -->
+  <div class="corrected-consultation">
+    <div class="consultation-main">A FREE PERSONAL CONSULTATION</div>
+    <div class="consultation-sub">With Experts Davaughn Sims &amp; Nicholas Costaras</div>
+  </div>
+  
+  <div class="corrected-questions">Have questions?<br>Ask the experts!</div>
+
+</div>
+
+</body>
+</html>
